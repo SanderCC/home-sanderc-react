@@ -61,6 +61,20 @@
         });
     });
 
+    // Folded on phones, open on larger screens (760px, as in site.css).
+    if (window.matchMedia) {
+        var wide = matchMedia("(min-width: 760px)");
+        var fold = function () {
+            each(".fold", function (el) {
+                el.open = wide.matches;
+                el.querySelector("summary").tabIndex = wide.matches ? -1 : 0;
+            });
+        };
+        fold();
+        if (wide.addEventListener) wide.addEventListener("change", fold);
+        else wide.addListener(fold);
+    }
+
     // Once the header has scrolled away, the bar takes over its navigation.
     var bar = document.querySelector(".explain-bar");
     if (bar && window.IntersectionObserver) {
@@ -94,6 +108,7 @@
             (function next() {
                 var img = queue.shift();
                 if (!img) return calm();
+                if (!img.getClientRects().length) return next(); // not shown at this width
                 if (img.complete && img.currentSrc) return next();
                 img.addEventListener("load", next, { once: true });
                 img.addEventListener("error", next, { once: true });

@@ -9,9 +9,11 @@ A passionate developer with a diverse skill set and a love for creating innovati
 
 ## About
 
-I'm Sander, a passionate developer with a diverse skill set and a love for creating innovative solutions. I use AI to speed up the process and ship bigger applications in far less time — without losing sight of quality.
+I’m Sander, a software engineer in Belgium. By day I build business software at 3P, and I’ll keep doing that. In the evenings and at weekends I make websites and apps for clubs, business owners and myself.
 
-My practical experience comes from professional work, school projects and personal projects alike, and I'm always eager to learn new concepts and skills in an interesting sector.
+I use AI to work faster. That lets me build bigger applications in far less time, without losing sight of quality.
+
+I learned the trade at school, at work and by building things myself. And I still love to learn, especially in a sector that interests me.
 
 - **Prefer to work with:** .NET & React
 - **Highly experienced in:** .NET & Vue.js

@@ -64,8 +64,9 @@ export const ui: Record<Lang, UiText> = {
         strengths: "Strengths and availability",
         inShort: "In short",
         bio: [
-            "I’m Sander, a passionate developer with a diverse skill set and a love for creating innovative solutions. I use AI to work faster and build bigger applications in far less time, without losing sight of quality.",
-            "My practical experience comes from professional work, school projects and personal projects alike, and I’m always eager to learn new concepts and skills in an interesting sector.",
+            "I’m Sander, a software engineer in Belgium. By day I build business software at 3P, and I’ll keep doing that. In the evenings and at weekends I make websites and apps for clubs, business owners and myself.",
+            "I use AI to work faster. That lets me build bigger applications in far less time, without losing sight of quality.",
+            "I learned the trade at school, at work and by building things myself. And I still love to learn, especially in a sector that interests me.",
         ],
         contact: {
             title: "Tell me what costs you time",
@@ -112,8 +113,9 @@ export const ui: Record<Lang, UiText> = {
         strengths: "Sterktes en beschikbaarheid",
         inShort: "In het kort",
         bio: [
-            "Ik ben Sander, een gedreven ontwikkelaar met een brede vaardighedenset en een passie voor het bouwen van innovatieve oplossingen. Ik gebruik AI om sneller te werken en grotere applicaties in veel minder tijd te bouwen, zonder in te boeten op kwaliteit.",
-            "Mijn praktijkervaring komt zowel uit professioneel werk, schoolprojecten als persoonlijke projecten, en ik leer graag nieuwe concepten en vaardigheden bij in een boeiende sector.",
+            "Ik ben Sander, software engineer in België. Overdag bouw ik bedrijfssoftware bij 3P, en dat blijf ik ook doen. ’s\u00a0Avonds en in het weekend maak ik websites en apps voor clubs, ondernemers en mezelf.",
+            "Ik gebruik AI om sneller te werken. Zo bouw ik grotere toepassingen in veel minder tijd, zonder in te boeten op kwaliteit.",
+            "Ik leerde het vak op school, op het werk en door zelf dingen te bouwen. En ik leer nog altijd graag bij, zeker in een sector die me boeit.",
         ],
         contact: {
             title: "Vertel me waar je tijd aan verliest",
@@ -163,8 +165,9 @@ export const ui: Record<Lang, UiText> = {
         strengths: "Points forts et disponibilité",
         inShort: "En bref",
         bio: [
-            "Je m’appelle Sander, un développeur passionné aux compétences variées, animé par l’envie de créer des solutions innovantes. J’utilise l’IA pour travailler plus vite et développer de plus grandes applications en bien moins de temps, sans sacrifier la qualité.",
-            "Mon expérience pratique vient aussi bien du travail professionnel que de projets scolaires et personnels, et j’aime toujours apprendre de nouveaux concepts dans un secteur passionnant.",
+            "Je suis Sander, ingénieur logiciel en Belgique. En journée, je développe des logiciels d’entreprise chez 3P, et je continuerai à le faire. En soirée et le week-end, je crée des sites et des applications pour des clubs, des entrepreneurs et moi-même.",
+            "J’utilise l’IA pour travailler plus vite. Je peux ainsi développer de plus grandes applications en bien moins de temps, sans sacrifier la qualité.",
+            "J’ai appris le métier à l’école, au travail et en créant mes propres projets. Et j’aime toujours apprendre, surtout dans un secteur qui me passionne.",
         ],
         contact: {
             title: "Dites-moi ce qui vous fait perdre du temps",

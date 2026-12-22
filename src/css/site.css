@@ -562,10 +562,12 @@ h2 {
 .feature-text p {
     font-size: 18px;
 }
-.cards,
 .projects {
     display: grid;
     gap: 48px;
+}
+.cards {
+    display: grid;
 }
 .card {
     display: grid;
@@ -574,7 +576,12 @@ h2 {
     justify-items: start;
     min-width: 0;
 }
-.card .shot {
+.cards .card {
+    padding: 20px 0 12px;
+    border-top: 1px solid var(--line);
+}
+.cards .shot {
+    display: none;
     margin-bottom: 4px;
 }
 
@@ -583,8 +590,7 @@ h2 {
     display: grid;
     gap: 32px;
 }
-.steps li,
-.thirds li {
+.steps li {
     display: grid;
     gap: 8px;
     align-content: start;
@@ -595,39 +601,67 @@ h2 {
     line-height: 1;
     color: var(--violet);
 }
-.thirds {
-    display: grid;
-    gap: 28px;
+.thirds > li {
+    border-top: 1px solid #a9bfdb;
+}
+.fold > summary {
+    position: relative;
+    display: block;
+    padding: 16px 40px 16px 0;
+    list-style: none;
+    cursor: pointer;
+}
+.fold > summary::-webkit-details-marker {
+    display: none;
+}
+/* A plus that becomes a minus */
+.fold > summary::before,
+.fold > summary::after {
+    content: "";
+    position: absolute;
+    top: 29px;
+    right: 4px;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+}
+.fold:not([open]) > summary::after {
+    transform: rotate(90deg);
+}
+.fold-note {
+    margin-top: 4px;
+}
+.fold:not([open]) .fold-note {
+    display: none;
+}
+.fold-body {
+    padding-bottom: 20px;
 }
 .dark {
     background: var(--ink);
 }
 .dark h2,
 .dark .h-item,
-.dark dd {
+.dark summary,
+.dark .fold-body {
     color: #fff;
 }
-.dark p,
-.dark dt {
+.dark p {
     color: #c9d3ee;
 }
-.stack-list > div {
-    display: grid;
-    gap: 8px;
-    padding: 22px 0;
+.stack-list > li {
     border-top: 1px solid #3b3f72;
 }
-.stack-list dt {
-    display: grid;
-    gap: 4px;
-}
-.stack-list dd {
+.stack-list .fold-body {
     font-size: 20px;
     line-height: 1.5;
 }
 .about {
     display: grid;
     gap: 36px;
+}
+.timeline {
+    display: none;
 }
 .about .stack p {
     font-size: 18px;
@@ -711,6 +745,13 @@ h2 {
         grid-template-columns: 1fr 1fr;
         gap: 48px 32px;
     }
+    .cards .card {
+        padding: 0;
+        border-top: 0;
+    }
+    .cards .shot {
+        display: block;
+    }
     .steps {
         grid-template-columns: 1fr 1fr;
         gap: 36px 32px;
@@ -791,13 +832,47 @@ h2 {
         grid-template-columns: 190px 1fr;
         gap: 40px;
     }
+    .phone-only {
+        display: none;
+    }
+    .timeline {
+        display: grid;
+    }
+    .fold > summary {
+        padding: 0;
+        pointer-events: none;
+    }
+    .fold > summary::before,
+    .fold > summary::after {
+        display: none;
+    }
+    .fold-body {
+        padding: 0;
+    }
     .thirds {
+        display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 40px;
     }
-    .stack-list > div {
-        grid-template-columns: 1fr 1.4fr;
-        gap: 40px;
+    .thirds > li {
+        border-top: 0;
+    }
+    .thirds .fold-body {
+        padding-top: 8px;
+    }
+    /* Title left, tools right. Floats, because browsers disagree on grid inside <details>. */
+    .stack-list > li {
+        padding: 22px 0;
+    }
+    .stack-list .fold {
+        display: flow-root;
+    }
+    .stack-list .fold > summary {
+        float: left;
+        width: 39%;
+    }
+    .stack-list .fold-body {
+        margin-left: 43%;
     }
     .bio {
         grid-template-columns: 1.3fr 1fr;

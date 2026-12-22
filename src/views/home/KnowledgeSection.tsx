@@ -1,3 +1,4 @@
+import Fold from "@/components/Fold";
 import type { HomeText } from "@/data/home";
 
 export default function KnowledgeSection({ text }: { text: HomeText["knowledge"] }) {
@@ -8,17 +9,15 @@ export default function KnowledgeSection({ text }: { text: HomeText["knowledge"]
                     <h2>{text.title}</h2>
                     <p className="lead">{text.intro}</p>
                 </div>
-                <dl className="stack-list">
+                <ul className="stack-list">
                     {text.rows.map((row) => (
-                        <div key={row.title}>
-                            <dt>
-                                <span className="h-item">{row.title}</span>
-                                <span>{row.explanation}</span>
-                            </dt>
-                            <dd>{row.items}</dd>
-                        </div>
+                        <li key={row.title}>
+                            <Fold title={row.title} note={row.explanation}>
+                                {row.items}
+                            </Fold>
+                        </li>
                     ))}
-                </dl>
+                </ul>
             </div>
         </section>
     );

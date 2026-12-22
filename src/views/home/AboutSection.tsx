@@ -12,7 +12,8 @@ export default function AboutSection({ lang, text }: { lang: Lang; text: HomeTex
                     ))}
                 </div>
                 <div>
-                    <ul className="lines">
+                    {/* Hidden on phones: the Experience page has the full list */}
+                    <ul className="lines timeline">
                         {text.timeline.map((item) => (
                             <li key={item.title} className="brief">
                                 <span className="row-period">{item.period}</span>

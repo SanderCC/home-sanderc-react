@@ -54,7 +54,7 @@ export const home: Record<Lang, HomeText> = {
         },
         hero: {
             title: "Ik bouw software die je werk makkelijker maakt",
-            text: "Ik ben Sander, software engineer in België. Jij vertelt hoe je werkt en waar het vastloopt. Ik maak er een website of app van die je elke dag wilt gebruiken.",
+            text: "Ik ben Sander, software engineer in België. Ik maak websites en apps voor ondernemers en clubs, afgestemd op hoe jij werkt.",
             contact: "Bespreek je idee",
             work: "Bekijk mijn projecten",
             note: "Naast mijn vaste job wil ik starten als zelfstandige in bijberoep. Ik zoek mijn eerste projecten, voor ’s\u00a0avonds en in het weekend.",
@@ -269,7 +269,7 @@ export const home: Record<Lang, HomeText> = {
         },
         hero: {
             title: "I build software that makes your work easier",
-            text: "I’m Sander, a software engineer in Belgium. You tell me how you work and where you get stuck. I turn it into a website or app you’ll want to use every day.",
+            text: "I’m Sander, a software engineer in Belgium. I build websites and apps for business owners and clubs, shaped around the way you work.",
             contact: "Discuss your idea",
             work: "See my projects",
             note: "Alongside my permanent job I want to start a side business as a freelancer. I’m looking for my first projects, for evenings and weekends.",
@@ -484,7 +484,7 @@ export const home: Record<Lang, HomeText> = {
         },
         hero: {
             title: "Je crée des logiciels qui facilitent votre travail",
-            text: "Je suis Sander, ingénieur logiciel en Belgique. Vous me dites comment vous travaillez et où ça coince. J’en fais un site ou une application que vous aurez envie d’utiliser chaque jour.",
+            text: "Je suis Sander, ingénieur logiciel en Belgique. Je crée des sites web et des applications pour les entrepreneurs et les clubs, adaptés à votre façon de travailler.",
             contact: "Parlons-en",
             work: "Voir mes projets",
             note: "En plus de mon emploi fixe, je souhaite me lancer comme indépendant complémentaire. Je cherche mes premiers projets, en soirée et le week-end.",

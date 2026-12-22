@@ -1,3 +1,4 @@
+import ContactButton from "@/components/ContactButton";
 import ExternalLink from "@/components/ExternalLink";
 import Explain from "@/components/Explain";
 import Screenshot from "@/components/Screenshot";
@@ -32,13 +33,14 @@ export default function ProjectsSection({ lang, text }: { lang: Lang; text: Home
                         </article>
                     ))}
                 </div>
+                {/* Without screenshots on phones: those are on the portfolio page */}
                 <div className="cards">
                     {text.more.map((p) => (
                         <article key={p.url} className="card">
                             <Screenshot
                                 image={p.image}
                                 alt={`${ui[lang].screenshotOf} ${p.title}`}
-                                sizes="(min-width: 1160px) 340px, (min-width: 700px) 45vw, calc(100vw - 40px)"
+                                sizes="(min-width: 1160px) 340px, 45vw"
                             />
                             <h3 className="h-item">{p.title}</h3>
                             <Explain {...p} />
@@ -47,6 +49,9 @@ export default function ProjectsSection({ lang, text }: { lang: Lang; text: Home
                             </ExternalLink>
                         </article>
                     ))}
+                </div>
+                <div className="phone-only">
+                    <ContactButton lang={lang} />
                 </div>
             </div>
         </section>

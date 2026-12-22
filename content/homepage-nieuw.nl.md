@@ -6,7 +6,7 @@ Teksten uit de mockup van december 2026. Elk blok heeft een versie in gewone taa
 
 Ik bouw software die je werk makkelijker maakt.
 
-Ik ben Sander, software engineer in België. Jij vertelt hoe je werkt en waar het vastloopt. Ik maak er een website of app van die je elke dag wilt gebruiken.
+Ik ben Sander, software engineer in België. Ik maak websites en apps voor ondernemers en clubs, afgestemd op hoe jij werkt.
 
 Naast mijn vaste job wil ik starten als zelfstandige in bijberoep. Ik zoek mijn eerste projecten, voor ’s avonds en in het weekend.
 

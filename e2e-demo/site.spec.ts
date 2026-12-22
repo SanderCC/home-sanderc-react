@@ -14,6 +14,7 @@ for (const width of [320, 390, 768, 900, 1280]) {
         const result = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           small: [...document.querySelectorAll<HTMLElement>('a, button, summary')]
+            .filter((el) => getComputedStyle(el).pointerEvents !== 'none') // .fold titles can't be pressed on larger screens
             .filter((el) => el.offsetParent && el.getBoundingClientRect().height < 44)
             .map((el) => el.textContent),
         }));
@@ -153,11 +154,38 @@ test('an open phone menu hangs below its bar over the full width', async ({ page
   }
 });
 
+test('the home page is short on phones and complete on larger screens', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 659 });
+  await page.goto('/nl/');
+  const folds = page.locator('.fold');
+  const open = page.locator('.fold[open]');
+  const total = await folds.count();
+  expect(total).toBeGreaterThan(5);
+  await expect(open).toHaveCount(0);
+  await folds.first().locator('summary').click();
+  await expect(open).toHaveCount(1);
+  await expect(folds.first().locator('.fold-body')).toBeVisible();
+  await folds.first().locator('summary').click();
+  await expect(page.locator('.cards .shot').first()).toBeHidden();
+  await expect(page.locator('#projects .btn-primary')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / 659)).toBeLessThan(13);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(open).toHaveCount(total);
+  await expect(page.locator('.cards .shot').first()).toBeVisible();
+  await expect(page.locator('.timeline')).toBeVisible();
+  await expect(page.locator('#projects .btn-primary')).toBeHidden();
+});
+
 test('all images are loaded without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/nl/');
   await expect
-    .poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0)))
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.images].filter((i) => i.getClientRects().length).every((i) => i.complete && i.naturalWidth > 0),
+      ),
+    )
     .toBe(true);
 });
 

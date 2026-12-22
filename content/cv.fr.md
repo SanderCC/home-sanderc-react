@@ -9,9 +9,11 @@ Un développeur passionné, doté de compétences variées et animé par l'envie
 
 ## À propos
 
-Je m'appelle Sander, un développeur passionné doté de compétences variées et animé par l'envie de créer des solutions innovantes. J'utilise l'IA pour accélérer le développement et livrer de plus grandes applications en bien moins de temps — sans jamais sacrifier la qualité.
+Je suis Sander, ingénieur logiciel en Belgique. En journée, je développe des logiciels d’entreprise chez 3P, et je continuerai à le faire. En soirée et le week-end, je crée des sites et des applications pour des clubs, des entrepreneurs et moi-même.
 
-Mon expérience pratique vient aussi bien du travail professionnel que de projets scolaires et personnels, et j'aime toujours apprendre de nouveaux concepts dans un secteur passionnant.
+J’utilise l’IA pour travailler plus vite. Je peux ainsi développer de plus grandes applications en bien moins de temps, sans sacrifier la qualité.
+
+J’ai appris le métier à l’école, au travail et en créant mes propres projets. Et j’aime toujours apprendre, surtout dans un secteur qui me passionne.
 
 - **Stack préféré:** .NET & React
 - **Très expérimenté en:** .NET & Vue.js

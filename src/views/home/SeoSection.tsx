@@ -1,4 +1,5 @@
 import Explain from "@/components/Explain";
+import Fold from "@/components/Fold";
 import type { HomeText } from "@/data/home";
 
 export default function SeoSection({ text }: { text: HomeText["seo"] }) {
@@ -12,8 +13,9 @@ export default function SeoSection({ text }: { text: HomeText["seo"] }) {
                 <ul className="thirds">
                     {text.items.map((item) => (
                         <li key={item.title}>
-                            <h3 className="h-item">{item.title}</h3>
-                            <Explain {...item} />
+                            <Fold title={item.title}>
+                                <Explain {...item} />
+                            </Fold>
                         </li>
                     ))}
                 </ul>

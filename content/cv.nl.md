@@ -9,9 +9,11 @@ Een gedreven ontwikkelaar met een brede vaardighedenset en een passie voor het b
 
 ## Over mij
 
-Ik ben Sander, een gedreven ontwikkelaar met een brede vaardighedenset en een passie voor het bouwen van innovatieve oplossingen. Ik gebruik AI om sneller te werken en grotere applicaties in veel minder tijd te bouwen — zonder in te boeten op kwaliteit.
+Ik ben Sander, software engineer in België. Overdag bouw ik bedrijfssoftware bij 3P, en dat blijf ik ook doen. ’s Avonds en in het weekend maak ik websites en apps voor clubs, ondernemers en mezelf.
 
-Mijn praktijkervaring komt zowel uit professioneel werk, schoolprojecten als persoonlijke projecten, en ik leer graag nieuwe concepten en vaardigheden bij in een boeiende sector.
+Ik gebruik AI om sneller te werken. Zo bouw ik grotere toepassingen in veel minder tijd, zonder in te boeten op kwaliteit.
+
+Ik leerde het vak op school, op het werk en door zelf dingen te bouwen. En ik leer nog altijd graag bij, zeker in een sector die me boeit.
 
 - **Werk ik het liefst mee:** .NET & React
 - **Heel ervaren in:** .NET & Vue.js
