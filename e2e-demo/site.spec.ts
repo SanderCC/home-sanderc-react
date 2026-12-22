@@ -38,7 +38,13 @@ test('every page has its own SEO data', async ({ page }) => {
         noAlt: [...document.images].filter((i) => !i.alt).length,
         jsonLd: JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'].length,
       }));
-      expect(seo).toMatchObject({ lang, h1: 1, canonical: `https://sanderc.net${prefix}${path}`, alternates: 4, noAlt: 0 });
+      expect(seo).toMatchObject({
+        lang,
+        h1: 1,
+        canonical: `https://sanderc.net${prefix}${path}`,
+        alternates: 4,
+        noAlt: 0,
+      });
       expect(seo.jsonLd).toBeGreaterThanOrEqual(3);
       expect(seo.description.length).toBeLessThanOrEqual(160);
       titles.add(await page.title());
@@ -47,6 +53,18 @@ test('every page has its own SEO data', async ({ page }) => {
   }
   expect(titles.size).toBeGreaterThanOrEqual(16); // "Portfolio" is the same word in all three languages
   expect(descriptions.size).toBe(18);
+});
+
+test('links to other websites open in a new tab, own pages do not', async ({ page }) => {
+  for (const path of [...PAGES, 'does-not-exist/']) {
+    await page.goto('/nl/' + path);
+    const wrong = await page.evaluate(() =>
+      [...document.querySelectorAll('a')]
+        .filter((a) => (a.host !== location.host) !== (a.target === '_blank'))
+        .map((a) => a.href),
+    );
+    expect(wrong, path).toEqual([]);
+  }
 });
 
 test('the switch shows technical explanations', async ({ page }) => {
@@ -73,7 +91,9 @@ test('the phone menu opens, navigates and closes', async ({ page }) => {
 test('all images are loaded without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/nl/');
-  await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+  await expect
+    .poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0)))
+    .toBe(true);
 });
 
 test('switching keeps the text you are reading in place', async ({ page }) => {
@@ -91,9 +111,12 @@ test('switching keeps the text you are reading in place', async ({ page }) => {
 
 test('nothing moves until the page is loaded and calm', async ({ page }) => {
   await page.goto('/nl/', { waitUntil: 'commit' });
-  await page.waitForSelector('.hero-photo');
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-photo')!).animationName)).toBe('none');
+  await page.waitForSelector('.explain-switch');
+  const animation = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector('.explain-switch')!, '::before').animationName);
+  expect(await animation()).toBe('none');
   await expect(page.locator('html')).toHaveClass(/calm/);
+  expect(await animation()).toBe('peek');
   expect(await page.evaluate(() => [...document.images].every((i) => i.complete))).toBe(true);
 });
 

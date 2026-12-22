@@ -169,7 +169,9 @@ export const experience: Record<Lang, ExperienceItem[]> = {
             company: "Andaltech, Séville",
             role: "Technicien matériel (Stagiaire)",
             period: "avril 2018",
-            bullets: ["Assemblage et réparation d'ordinateurs, installation de logiciels et de systèmes d'exploitation."],
+            bullets: [
+                "Assemblage et réparation d'ordinateurs, installation de logiciels et de systèmes d'exploitation.",
+            ],
         },
     ],
 };

@@ -7,7 +7,9 @@ import { join } from "node:path";
 
 for (const file of await readdir("src", { recursive: true })) {
     if (/\.tsx?$/.test(file) && /^\s*["']use client["']/m.test(await readFile(join("src", file), "utf8"))) {
-        throw new Error(`src/${file} is a client component, but the exported site ships without React. Use public/site.js instead.`);
+        throw new Error(
+            `src/${file} is a client component, but the exported site ships without React. Use public/site.js instead.`,
+        );
     }
 }
 
@@ -20,7 +22,7 @@ for (const file of pages) {
     let html = await readFile(path, "utf8");
 
     html = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/g, (tag, attrs) =>
-        attrs.includes("data-keep") || attrs.includes("application/ld+json") ? tag.replace(' data-keep=""', "") : ""
+        attrs.includes("data-keep") || attrs.includes("application/ld+json") ? tag.replace(' data-keep=""', "") : "",
     );
     html = html.replace(/<link\b[^>]*\bas="script"[^>]*>/g, "");
 
@@ -36,7 +38,8 @@ for (const file of pages) {
         if (!html.includes('<html lang="en"')) throw new Error(`Unexpected <html> tag in ${path}`);
         html = html.replace('<html lang="en"', `<html lang="${lang}"`);
     }
-    if (html.includes("/_next/static/chunks") || html.includes("__next_f")) throw new Error(`Next.js scripts left in ${path}`);
+    if (html.includes("/_next/static/chunks") || html.includes("__next_f"))
+        throw new Error(`Next.js scripts left in ${path}`);
     await writeFile(path, html);
 }
 

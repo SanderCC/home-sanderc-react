@@ -37,8 +37,7 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://haspelplanner.sanderc.net",
             linkLabel: "haspelplanner.sanderc.net",
             image: "haspelplanner",
-            description:
-                "Plan customer visits, calculate the best route and register sales on the road.",
+            description: "Plan customer visits, calculate the best route and register sales on the road.",
             tags: ["Route planning", "Field sales", "PWA"],
         },
         {
@@ -46,8 +45,7 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://wmtentservice.sanderc.net",
             linkLabel: "wmtentservice.sanderc.net",
             image: "wm-tent-service",
-            description:
-                "A monitoring dashboard that keeps an eye on the heating devices of W&M Tent Service.",
+            description: "A monitoring dashboard that keeps an eye on the heating devices of W&M Tent Service.",
             tags: ["IoT", "Monitoring", "Forecasting", "PWA"],
         },
         {
@@ -111,8 +109,7 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://haspelplanner.sanderc.net",
             linkLabel: "haspelplanner.sanderc.net",
             image: "haspelplanner",
-            description:
-                "Plan je klantbezoeken, bereken de beste route en registreer je verkoop onderweg.",
+            description: "Plan je klantbezoeken, bereken de beste route en registreer je verkoop onderweg.",
             tags: ["Routeplanning", "Buitendienst", "PWA"],
         },
         {
@@ -120,8 +117,7 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://wmtentservice.sanderc.net",
             linkLabel: "wmtentservice.sanderc.net",
             image: "wm-tent-service",
-            description:
-                "Een monitoringdashboard dat de verwarmingstoestellen van W&M Tent Service in de gaten houdt.",
+            description: "Een monitoringdashboard dat de verwarmingstoestellen van W&M Tent Service in de gaten houdt.",
             tags: ["IoT", "Monitoring", "Voorspelling", "PWA"],
         },
         {
@@ -156,7 +152,8 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://dj.citradio.net",
             linkLabel: "dj.citradio.net",
             image: "citradio",
-            description: "Een platform gebouwd voor CITRadio, dat dj's de tools geeft om hun shows en planning te beheren.",
+            description:
+                "Een platform gebouwd voor CITRadio, dat dj's de tools geeft om hun shows en planning te beheren.",
             tags: ["Radio", "Planning", "Teambeheer", "Monitoring"],
         },
     ],
@@ -193,8 +190,7 @@ export const projects: Record<Lang, Project[]> = {
             url: "https://wmtentservice.sanderc.net",
             linkLabel: "wmtentservice.sanderc.net",
             image: "wm-tent-service",
-            description:
-                "Un tableau de bord de suivi qui surveille les appareils de chauffage de W&M Tent Service.",
+            description: "Un tableau de bord de suivi qui surveille les appareils de chauffage de W&M Tent Service.",
             tags: ["IoT", "Suivi", "Prévisions", "PWA"],
         },
         {
@@ -221,7 +217,8 @@ export const projects: Record<Lang, Project[]> = {
             linkLabel: "belmaison.sanderc.net",
             image: "belmaison-backoffice",
             internal: true,
-            description: "Un tableau de bord d'intégrations interne au service de la plateforme immobilière Bel'Maison.",
+            description:
+                "Un tableau de bord d'intégrations interne au service de la plateforme immobilière Bel'Maison.",
             tags: ["Traitement des données", "Statistiques", "Tableau de bord", "BackOffice"],
         },
         {

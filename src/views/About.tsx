@@ -10,7 +10,11 @@ export default function About({ lang }: { lang: Lang }) {
             <section className="section">
                 <div className="wrap bio">
                     <div className="stack">
-                        {ui[lang].bio.map((p) => <p key={p} className="lead">{p}</p>)}
+                        {ui[lang].bio.map((p) => (
+                            <p key={p} className="lead">
+                                {p}
+                            </p>
+                        ))}
                     </div>
                     <div className="bio-photo">
                         <Portrait sizes="(min-width: 760px) 400px, 80vw" />

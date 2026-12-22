@@ -14,7 +14,14 @@ export default function Screenshot({ image, alt, sizes, eager }: Props) {
     return (
         <picture className="shot">
             <source type="image/webp" srcSet={srcSet} sizes={sizes} />
-            <img src={`/img/${image}-800.jpg`} alt={alt} width={800} height={450} loading={eager ? "eager" : "lazy"} decoding="async" />
+            <img
+                src={`/img/${image}-800.jpg`}
+                alt={alt}
+                width={800}
+                height={450}
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+            />
         </picture>
     );
 }

@@ -7,7 +7,15 @@ export default function LanguageLinks({ lang, path }: { lang: Lang; path: string
     return (
         <div className="langs" role="group" aria-label={ui[lang].language}>
             {LANGS.map((code) => (
-                <a key={code} href={localizePath(path, code)} hrefLang={code} lang={code} data-lang={code} aria-current={code === lang ? "true" : undefined} aria-label={`${code.toUpperCase()}, ${NAMES[code]}`}>
+                <a
+                    key={code}
+                    href={localizePath(path, code)}
+                    hrefLang={code}
+                    lang={code}
+                    data-lang={code}
+                    aria-current={code === lang ? "true" : undefined}
+                    aria-label={`${code.toUpperCase()}, ${NAMES[code]}`}
+                >
                     {code.toUpperCase()}
                 </a>
             ))}

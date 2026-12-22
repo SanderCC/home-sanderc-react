@@ -11,7 +11,12 @@ export default function Education({ lang }: { lang: Lang }) {
             <section className="section">
                 <ul className="wrap lines">
                     {education[lang].map((item) => (
-                        <Row key={item.school} period={item.period.replace("—", t.to)} title={item.program} subtitle={item.school} />
+                        <Row
+                            key={item.school}
+                            period={item.period.replace("—", t.to)}
+                            title={item.program}
+                            subtitle={item.school}
+                        />
                     ))}
                 </ul>
             </section>

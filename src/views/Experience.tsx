@@ -14,7 +14,9 @@ export default function Experience({ lang }: { lang: Lang }) {
                     {experience[lang].map((item) => (
                         <Row key={item.company} period={period(item.period)} title={item.company} subtitle={item.role}>
                             <ul className="bullets">
-                                {item.bullets.map((b) => <li key={b}>{b}</li>)}
+                                {item.bullets.map((b) => (
+                                    <li key={b}>{b}</li>
+                                ))}
                             </ul>
                         </Row>
                     ))}

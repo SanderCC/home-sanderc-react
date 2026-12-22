@@ -7,7 +7,11 @@
         Array.prototype.forEach.call(document.querySelectorAll(selector), fn);
     }
     function save(key, value) {
-        try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            /* storage blocked */
+        }
     }
 
     // Plain or technical explanations. CSS does the showing and hiding.
@@ -15,11 +19,15 @@
     function explain(mode) {
         // Text above the reader changes height: keep what they were reading in the same place.
         var bar = document.querySelector(".explain-bar");
-        var anchor = null, top = 0;
+        var anchor = null,
+            top = 0;
         if (bar.getBoundingClientRect().top <= 0) {
             each("main h2, main h3", function (el) {
                 var y = el.getBoundingClientRect().top;
-                if (y > bar.offsetHeight && !anchor) { anchor = el; top = y; }
+                if (y > bar.offsetHeight && !anchor) {
+                    anchor = el;
+                    top = y;
+                }
             });
         }
         root.classList.toggle("tech", mode === "tech");
@@ -36,7 +44,9 @@
     });
 
     each("a[data-lang]", function (a) {
-        a.addEventListener("click", function () { save("lang", a.dataset.lang); });
+        a.addEventListener("click", function () {
+            save("lang", a.dataset.lang);
+        });
     });
 
     var menu = document.querySelector(".menu");
@@ -63,7 +73,11 @@
     // Everything below waits until the page itself is done.
     function afterLoad() {
         // The first animation waits until the images are in too (see .calm in site.css).
-        function calm() { setTimeout(function () { root.classList.add("calm"); }, 600); }
+        function calm() {
+            setTimeout(function () {
+                root.classList.add("calm");
+            }, 600);
+        }
         // Fetch the remaining images one by one, so they are ready before anyone scrolls to them.
         var connection = navigator.connection || {};
         if (!connection.saveData) {
@@ -79,10 +93,16 @@
         } else calm();
         if (location.hostname !== "sanderc.net" && location.hostname !== "www.sanderc.net") return;
         if (config.tracesEndpoint && config.tracesKey) {
-            addScript(config.tracesEndpoint + "/browser/traces.js", { endpoint: config.tracesEndpoint, key: config.tracesKey, service: "sanderc.net website" });
+            addScript(config.tracesEndpoint + "/browser/traces.js", {
+                endpoint: config.tracesEndpoint,
+                key: config.tracesKey,
+                service: "sanderc.net website",
+            });
         }
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
         window.gtag("js", new Date());
         window.gtag("config", config.ga);
         addScript("https://www.googletagmanager.com/gtag/js?id=" + config.ga, {});

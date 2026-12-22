@@ -4,8 +4,20 @@ import localFont from "next/font/local";
 import "@/css/site.css";
 
 // Subset of the variable fonts: only the width and weights this site uses (17 + 24 KB instead of 108).
-const heading = localFont({ src: "../fonts/bricolage-condensed.woff2", weight: "600 700", variable: "--font-heading", display: "swap", fallback: ["Arial Narrow", "Arial", "sans-serif"] });
-const body = localFont({ src: "../fonts/geist.woff2", weight: "400 700", variable: "--font-body", display: "swap", fallback: ["system-ui", "Arial", "sans-serif"] });
+const heading = localFont({
+    src: "../fonts/bricolage-condensed.woff2",
+    weight: "600 700",
+    variable: "--font-heading",
+    display: "swap",
+    fallback: ["Arial Narrow", "Arial", "sans-serif"],
+});
+const body = localFont({
+    src: "../fonts/geist.woff2",
+    weight: "400 700",
+    variable: "--font-body",
+    display: "swap",
+    fallback: ["system-ui", "Arial", "sans-serif"],
+});
 
 export const viewport: Viewport = {
     width: "device-width",

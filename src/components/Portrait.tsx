@@ -1,7 +1,11 @@
 export default function Portrait({ priority, sizes }: { priority?: boolean; sizes: string }) {
     return (
         <picture>
-            <source type="image/webp" srcSet="/img/sander-320.webp 320w, /img/sander-540.webp 540w, /img/sander-729.webp 729w" sizes={sizes} />
+            <source
+                type="image/webp"
+                srcSet="/img/sander-320.webp 320w, /img/sander-540.webp 540w, /img/sander-729.webp 729w"
+                sizes={sizes}
+            />
             <img
                 className="portrait"
                 src="/img/sander-540.png"

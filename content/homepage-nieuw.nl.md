@@ -6,7 +6,7 @@ Teksten uit de mockup van december 2026. Elk blok heeft een versie in gewone taa
 
 Ik bouw software die je werk makkelijker maakt.
 
-Ik ben Sander, software engineer in België. Jij vertelt hoe je werkt en waar het vastloopt. Ik maak er een website of app van die je elke dag gebruikt.
+Ik ben Sander, software engineer in België. Jij vertelt hoe je werkt en waar het vastloopt. Ik maak er een website of app van die je elke dag wilt gebruiken.
 
 Naast mijn vaste job wil ik starten als zelfstandige in bijberoep. Ik zoek mijn eerste projecten, voor ’s avonds en in het weekend.
 
@@ -73,7 +73,7 @@ Naast mijn vaste job wil ik starten als zelfstandige in bijberoep. Ik zoek mijn 
 
 ### We praten
 
-- **Gewone taal:** Je vertelt wat je wil bereiken en wat nu tijd kost. Je hoeft niets van techniek te kennen.
+- **Gewone taal:** Je vertelt wat je wilt bereiken en wat nu tijd kost. Je hoeft niets van techniek te kennen.
 - **Technisch:** Analyse van processen, gebruikers, bestaande systemen en randvoorwaarden.
 
 ### We bekijken samen wat er nodig is

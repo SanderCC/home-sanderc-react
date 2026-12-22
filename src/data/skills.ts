@@ -22,7 +22,14 @@ export const skillGroups: Record<Lang, SkillGroup[]> = {
         { category: "Cloud & DevOps", items: CLOUD_DEVOPS_ITEMS },
         {
             category: "SEO & findability",
-            items: ["Technical SEO", "Structured data (schema.org)", "Page titles & descriptions", "Sitemaps", "Multilingual SEO", "Page speed"],
+            items: [
+                "Technical SEO",
+                "Structured data (schema.org)",
+                "Page titles & descriptions",
+                "Sitemaps",
+                "Multilingual SEO",
+                "Page speed",
+            ],
         },
     ],
     nl: [
@@ -32,7 +39,14 @@ export const skillGroups: Record<Lang, SkillGroup[]> = {
         { category: "Cloud & DevOps", items: CLOUD_DEVOPS_ITEMS },
         {
             category: "SEO & vindbaarheid",
-            items: ["Technische SEO", "Gestructureerde data (schema.org)", "Paginatitels & beschrijvingen", "Sitemaps", "Meertalige SEO", "Laadsnelheid"],
+            items: [
+                "Technische SEO",
+                "Gestructureerde data (schema.org)",
+                "Paginatitels & beschrijvingen",
+                "Sitemaps",
+                "Meertalige SEO",
+                "Laadsnelheid",
+            ],
         },
     ],
     fr: [
@@ -42,7 +56,14 @@ export const skillGroups: Record<Lang, SkillGroup[]> = {
         { category: "Cloud & DevOps", items: CLOUD_DEVOPS_ITEMS },
         {
             category: "SEO & visibilité",
-            items: ["SEO technique", "Données structurées (schema.org)", "Titres & descriptions de page", "Sitemaps", "SEO multilingue", "Vitesse de chargement"],
+            items: [
+                "SEO technique",
+                "Données structurées (schema.org)",
+                "Titres & descriptions de page",
+                "Sitemaps",
+                "SEO multilingue",
+                "Vitesse de chargement",
+            ],
         },
     ],
 };
@@ -69,6 +90,9 @@ export const favorites: Record<Lang, Favorite[]> = {
         { label: "Stack préféré", value: ".NET & React" },
         { label: "Très expérimenté en", value: ".NET & Vue.js" },
         { label: "Également solide en", value: "Azure, DevOps & infrastructure serveur" },
-        { label: "Disponible pour", value: "Mes premiers projets comme indépendant complémentaire, en soirée et le week-end" },
+        {
+            label: "Disponible pour",
+            value: "Mes premiers projets comme indépendant complémentaire, en soirée et le week-end",
+        },
     ],
 };

@@ -5,6 +5,6 @@ import { LANGS } from "@/i18n/routes";
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages: PageKey[] = ["home", ...PAGES];
     return pages.flatMap((page) =>
-        LANGS.map((lang) => ({ url: urlOf(page, lang), alternates: { languages: languageUrls(page) } }))
+        LANGS.map((lang) => ({ url: urlOf(page, lang), alternates: { languages: languageUrls(page) } })),
     );
 }

@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 
 /** One dated line in a career or education list. */
-export default function Row({ period, title, subtitle, children }: { period: string; title: string; subtitle?: string; children?: ReactNode }) {
+export default function Row({
+    period,
+    title,
+    subtitle,
+    children,
+}: {
+    period: string;
+    title: string;
+    subtitle?: string;
+    children?: ReactNode;
+}) {
     return (
         <li className="row">
             <span className="row-period">{period}</span>

@@ -14,31 +14,84 @@ const OG_LOCALE: Record<Lang, string> = { en: "en_GB", nl: "nl_BE", fr: "fr_BE" 
 /** Per page and language: [title, description]. Keep titles under ~60 and descriptions under ~160 characters. */
 const COPY: Record<Lang, Record<PageKey, [string, string]>> = {
     en: {
-        home: ["Sander Constantin | Software engineer in Belgium", "Sander Constantin builds web applications, websites and dashboards with .NET, React and Azure. Based in Belgium and looking for part-time freelance projects."],
-        experience: ["Experience | Sander Constantin", "Where Sander Constantin has worked as a full stack developer and analyst: 3P, Bel'Maison, Xplore Group and WorldEscrow."],
-        education: ["Education and languages | Sander Constantin", "Bachelor in Applied Computer Science at Karel de Grote Hogeschool, earlier studies, and the languages Sander Constantin speaks: Dutch, English and French."],
-        skills: ["Skills: .NET, React, Azure and more | Sander Constantin", "The languages, frameworks and tools Sander Constantin builds with: .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps and SEO."],
-        portfolio: ["Portfolio | Sander Constantin", "Live projects by Sander Constantin: route planning, meal planning, IoT monitoring, real estate, sports federation and radio platforms."],
-        about: ["About | Sander Constantin", "Who Sander Constantin is: a software engineer in Belgium who works with .NET and React, and uses AI to build larger applications in less time."],
+        home: [
+            "Sander Constantin | Software engineer in Belgium",
+            "Sander Constantin builds web applications, websites and dashboards with .NET, React and Azure. Based in Belgium and looking for part-time freelance projects.",
+        ],
+        experience: [
+            "Experience | Sander Constantin",
+            "Where Sander Constantin has worked as a full stack developer and analyst: 3P, Bel'Maison, Xplore Group and WorldEscrow.",
+        ],
+        education: [
+            "Education and languages | Sander Constantin",
+            "Bachelor in Applied Computer Science at Karel de Grote Hogeschool, earlier studies, and the languages Sander Constantin speaks: Dutch, English and French.",
+        ],
+        skills: [
+            "Skills: .NET, React, Azure and more | Sander Constantin",
+            "The languages, frameworks and tools Sander Constantin builds with: .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps and SEO.",
+        ],
+        portfolio: [
+            "Portfolio | Sander Constantin",
+            "Live projects by Sander Constantin: route planning, meal planning, IoT monitoring, real estate, sports federation and radio platforms.",
+        ],
+        about: [
+            "About | Sander Constantin",
+            "Who Sander Constantin is: a software engineer in Belgium who works with .NET and React, and uses AI to build larger applications in less time.",
+        ],
     },
     nl: {
-        home: ["Sander Constantin | Software engineer in België", "Sander Constantin bouwt webapplicaties, websites en dashboards met .NET, React en Azure. Vanuit België, op zoek naar eerste projecten in bijberoep."],
-        experience: ["Ervaring | Sander Constantin", "Waar Sander Constantin werkte als full stack developer en analist: 3P, Bel'Maison, Xplore Group en WorldEscrow."],
-        education: ["Opleiding en talen | Sander Constantin", "Bachelor Toegepaste Informatica aan Karel de Grote Hogeschool, eerdere opleidingen en de talen die Sander Constantin spreekt: Nederlands, Engels en Frans."],
-        skills: ["Vaardigheden: .NET, React, Azure en meer | Sander Constantin", "De talen, frameworks en tools waarmee Sander Constantin bouwt: .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps en SEO."],
-        portfolio: ["Portfolio | Sander Constantin", "Live projecten van Sander Constantin: routeplanning, maaltijdplanning, IoT-monitoring, vastgoed, een sportfederatie en een radioplatform."],
-        about: ["Over mij | Sander Constantin", "Wie is Sander Constantin? Een software engineer in België die met .NET en React werkt en met AI grotere applicaties bouwt in minder tijd."],
+        home: [
+            "Sander Constantin | Software engineer in België",
+            "Sander Constantin bouwt webapplicaties, websites en dashboards met .NET, React en Azure. Vanuit België, op zoek naar eerste projecten in bijberoep.",
+        ],
+        experience: [
+            "Ervaring | Sander Constantin",
+            "Waar Sander Constantin werkte als full stack developer en analist: 3P, Bel'Maison, Xplore Group en WorldEscrow.",
+        ],
+        education: [
+            "Opleiding en talen | Sander Constantin",
+            "Bachelor Toegepaste Informatica aan Karel de Grote Hogeschool, eerdere opleidingen en de talen die Sander Constantin spreekt: Nederlands, Engels en Frans.",
+        ],
+        skills: [
+            "Vaardigheden: .NET, React, Azure en meer | Sander Constantin",
+            "De talen, frameworks en tools waarmee Sander Constantin bouwt: .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps en SEO.",
+        ],
+        portfolio: [
+            "Portfolio | Sander Constantin",
+            "Live projecten van Sander Constantin: routeplanning, maaltijdplanning, IoT-monitoring, vastgoed, een sportfederatie en een radioplatform.",
+        ],
+        about: [
+            "Over mij | Sander Constantin",
+            "Wie is Sander Constantin? Een software engineer in België die met .NET en React werkt en met AI grotere applicaties bouwt in minder tijd.",
+        ],
     },
     fr: {
-        home: ["Sander Constantin | Ingénieur logiciel en Belgique", "Sander Constantin crée des applications web, des sites et des tableaux de bord avec .NET, React et Azure. En Belgique, pour projets à titre complémentaire."],
-        experience: ["Expérience | Sander Constantin", "Le parcours de Sander Constantin comme développeur full stack et analyste : 3P, Bel'Maison, Xplore Group et WorldEscrow."],
-        education: ["Formation et langues | Sander Constantin", "Bachelier en informatique appliquée à la Karel de Grote Hogeschool, études antérieures et langues parlées : néerlandais, anglais et français."],
-        skills: ["Compétences : .NET, React, Azure | Sander Constantin", "Les langages, frameworks et outils de Sander Constantin : .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps et SEO."],
-        portfolio: ["Portfolio | Sander Constantin", "Projets en ligne de Sander Constantin : itinéraires, planning des repas, suivi IoT, immobilier, fédération sportive et plateforme radio."],
-        about: ["À propos | Sander Constantin", "Qui est Sander Constantin ? Un ingénieur logiciel en Belgique qui travaille avec .NET et React et utilise l'IA pour développer plus vite."],
+        home: [
+            "Sander Constantin | Ingénieur logiciel en Belgique",
+            "Sander Constantin crée des applications web, des sites et des tableaux de bord avec .NET, React et Azure. En Belgique, pour projets à titre complémentaire.",
+        ],
+        experience: [
+            "Expérience | Sander Constantin",
+            "Le parcours de Sander Constantin comme développeur full stack et analyste : 3P, Bel'Maison, Xplore Group et WorldEscrow.",
+        ],
+        education: [
+            "Formation et langues | Sander Constantin",
+            "Bachelier en informatique appliquée à la Karel de Grote Hogeschool, études antérieures et langues parlées : néerlandais, anglais et français.",
+        ],
+        skills: [
+            "Compétences : .NET, React, Azure | Sander Constantin",
+            "Les langages, frameworks et outils de Sander Constantin : .NET, React, Vue, Java, SQL Server, Docker, Azure, DevOps et SEO.",
+        ],
+        portfolio: [
+            "Portfolio | Sander Constantin",
+            "Projets en ligne de Sander Constantin : itinéraires, planning des repas, suivi IoT, immobilier, fédération sportive et plateforme radio.",
+        ],
+        about: [
+            "À propos | Sander Constantin",
+            "Qui est Sander Constantin ? Un ingénieur logiciel en Belgique qui travaille avec .NET et React et utilise l'IA pour développer plus vite.",
+        ],
     },
 };
-
 
 export const urlOf = (page: PageKey, lang: Lang) => SITE_URL + localizePath(pathOf(page), lang);
 
@@ -86,10 +139,30 @@ export function structuredData(page: PageKey, lang: Lang) {
             alumniOf: { "@type": "CollegeOrUniversity", name: "Karel de Grote Hogeschool" },
             address: { "@type": "PostalAddress", addressCountry: "BE" },
             knowsLanguage: ["nl", "en", "fr"],
-            knowsAbout: [".NET", "C#", "React", "Next.js", "Vue", "TypeScript", "Java", "SQL Server", "Azure", "Docker", "DevOps", "SEO"],
+            knowsAbout: [
+                ".NET",
+                "C#",
+                "React",
+                "Next.js",
+                "Vue",
+                "TypeScript",
+                "Java",
+                "SQL Server",
+                "Azure",
+                "Docker",
+                "DevOps",
+                "SEO",
+            ],
             sameAs: ["https://github.com/SanderCC", "https://www.linkedin.com/in/sanderconstantin/"],
         },
-        { "@type": "WebSite", "@id": siteId, url: `${SITE_URL}/`, name: SITE_NAME, inLanguage: LANGS, publisher: { "@id": personId } },
+        {
+            "@type": "WebSite",
+            "@id": siteId,
+            url: `${SITE_URL}/`,
+            name: SITE_NAME,
+            inLanguage: LANGS,
+            publisher: { "@id": personId },
+        },
         {
             "@type": page === "home" || page === "about" ? "ProfilePage" : "WebPage",
             "@id": `${urlOf(page, lang)}#page`,
@@ -98,7 +171,9 @@ export function structuredData(page: PageKey, lang: Lang) {
             description,
             inLanguage: lang,
             isPartOf: { "@id": siteId },
-            ...(page === "home" || page === "about" ? { mainEntity: { "@id": personId } } : { about: { "@id": personId } }),
+            ...(page === "home" || page === "about"
+                ? { mainEntity: { "@id": personId } }
+                : { about: { "@id": personId } }),
         },
     ];
     if (page !== "home") {

@@ -24,7 +24,10 @@ export default function NotFoundPage() {
                     <h1>404</h1>
                     {LANGS.map((lang) => (
                         <p key={lang} lang={lang} className="lead">
-                            {COPY[lang][0]} <a href={localizePath("/", lang)} data-lang={lang}>{COPY[lang][1]}</a>
+                            {COPY[lang][0]}{" "}
+                            <a href={localizePath("/", lang)} data-lang={lang}>
+                                {COPY[lang][1]}
+                            </a>
                         </p>
                     ))}
                 </div>
