@@ -217,14 +217,14 @@ h2 {
 /* Header */
 .site-header {
     position: relative;
+    z-index: 6;
     background: var(--sky);
-    overflow: hidden;
 }
 .topbar {
+    position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     padding-top: 10px;
 }
 .brand {
@@ -239,12 +239,14 @@ h2 {
 .langs-wide {
     display: none;
 }
+/* The panel hangs below the bar as a layer of its own. Browsers lay out the inside of <details> differently,
+   so nothing here may depend on it taking part in the bar's flex layout. */
 .menu {
-    display: contents;
+    flex: none;
+    margin-left: auto;
 }
 .menu > summary {
-    display: inline-flex;
-    margin-left: auto;
+    display: flex;
     align-items: center;
     gap: 10px;
     min-height: 48px;
@@ -288,14 +290,28 @@ h2 {
     transform: translateY(-3px) rotate(-45deg);
 }
 .menu-panel {
-    width: 100%;
-    padding: 10px 0 4px;
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100vh - 76px);
+    padding: 8px 20px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ink);
+    color: #fff;
+}
+.topbar .menu-panel {
+    top: calc(100% + 10px);
+}
+.menu-panel a {
+    color: #fff;
 }
 .menu-panel > a {
     display: flex;
     align-items: center;
     min-height: 50px;
-    color: var(--ink);
     font-size: 20px;
     font-weight: 500;
     text-decoration: none;
@@ -316,7 +332,7 @@ h2 {
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
-    color: var(--ink);
+    color: inherit;
     font-size: 15px;
     text-decoration: none;
 }
@@ -372,7 +388,7 @@ h2 {
 .explain-switch {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 4px;
     border-radius: 10px;
     background: #2b2e5c;
@@ -390,6 +406,9 @@ h2 {
 }
 .tech .explain-switch::before {
     transform: translateX(100%);
+}
+.explain-switch {
+    min-width: 0;
 }
 .explain-switch button {
     position: relative;
@@ -430,7 +449,6 @@ h2 {
     display: none;
 }
 .explain-bar .menu > summary {
-    flex: none;
     justify-content: center;
     width: 52px;
     min-height: 52px;
@@ -439,12 +457,6 @@ h2 {
     background: #2b2e5c;
     color: #fff;
 }
-.explain-bar .menu-panel {
-    max-height: calc(100vh - 76px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-.explain-bar .menu-panel a,
 .explain-bar .nav-wide a {
     color: #fff;
 }
@@ -965,7 +977,7 @@ h2 {
 }
 @keyframes peek {
     45% {
-        transform: translateX(16%);
+        transform: translateX(5%);
     }
 }
 @keyframes from-left {

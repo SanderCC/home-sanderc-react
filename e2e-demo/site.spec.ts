@@ -112,6 +112,35 @@ test('the navigation joins the switch while scrolling', async ({ page }) => {
   await expect(page.locator('.explain-bar .menu-panel')).toBeHidden();
 });
 
+test('an open phone menu hangs below its bar over the full width', async ({ page }) => {
+  for (const width of [320, 393, 768]) {
+    await page.setViewportSize({ width, height: 852 });
+    await page.goto('/nl/');
+    for (const scroll of [0, 2500]) {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), scroll);
+      const bar = page.locator(scroll ? '.explain-bar' : '.topbar');
+      const summary = bar.locator('.menu summary');
+      await expect(summary).toBeVisible();
+      await page.waitForTimeout(400); // the button slides in
+      const before = (await bar.boundingBox())!;
+      const button = (await summary.boundingBox())!;
+      await page.mouse.click(button.x + 20, button.y + 20);
+      await page.waitForTimeout(400);
+      const panel = (await bar.locator('.menu-panel').boundingBox())!;
+      expect(await bar.boundingBox(), `bar at ${width}, ${scroll}`).toEqual(before);
+      expect(await summary.boundingBox(), `button at ${width}, ${scroll}`).toEqual(button);
+      for (const link of await bar.locator('.menu-panel a').all())
+        await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+      expect(panel.x).toBe(0);
+      expect(panel.width).toBe(width);
+      expect(panel.y).toBeGreaterThanOrEqual(before.y + before.height);
+      expect(panel.y).toBeLessThanOrEqual(before.y + before.height + 10);
+      await page.keyboard.press('Escape');
+      await expect(bar.locator('.menu-panel')).toBeHidden();
+    }
+  }
+});
+
 test('all images are loaded without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/nl/');

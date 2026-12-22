@@ -18,7 +18,11 @@ export default defineConfig({
     screenshot: 'on',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    // Safari's engine lays out some things differently, so the site has to pass there too.
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: 'site.spec.ts' },
+  ],
   webServer: process.env.BASE_URL
     ? undefined
     : {
