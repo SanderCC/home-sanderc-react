@@ -49,8 +49,7 @@
         });
     });
 
-    var menu = document.querySelector(".menu");
-    if (menu) {
+    each(".menu", function (menu) {
         menu.addEventListener("click", function (e) {
             if (e.target.closest && e.target.closest("a")) menu.open = false;
         });
@@ -60,6 +59,16 @@
                 menu.querySelector("summary").focus();
             }
         });
+    });
+
+    // Once the header has scrolled away, the bar takes over its navigation.
+    var bar = document.querySelector(".explain-bar");
+    if (bar && window.IntersectionObserver) {
+        new IntersectionObserver(function (entries) {
+            var stuck = !entries[entries.length - 1].isIntersecting;
+            bar.classList.toggle("stuck", stuck);
+            if (!stuck) bar.querySelector(".menu").open = false;
+        }).observe(document.querySelector(".site-header"));
     }
 
     function addScript(src, data) {

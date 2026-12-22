@@ -1,4 +1,4 @@
-import ExplainSwitch from "@/components/ExplainSwitch";
+import ExplainBar from "@/components/ExplainBar";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Portrait from "@/components/Portrait";
@@ -42,7 +42,7 @@ export default function Home({ lang }: { lang: Lang }) {
                     </div>
                 </div>
             </Header>
-            <ExplainSwitch text={t.explain} />
+            <ExplainBar lang={lang} text={t.explain} items={nav} />
             <main id="main">
                 <HelpSection text={t.help} />
 

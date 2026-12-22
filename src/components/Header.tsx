@@ -2,12 +2,8 @@ import type { ReactNode } from "react";
 import { localizePath, type Lang } from "@/i18n/routes";
 import { ui } from "@/i18n/ui";
 import LanguageLinks from "./LanguageLinks";
-
-export interface NavItem {
-    href: string;
-    label: string;
-    current?: boolean;
-}
+import Menu from "./Menu";
+import NavLinks, { type NavItem } from "./NavLinks";
 
 interface Props {
     lang: Lang;
@@ -16,36 +12,20 @@ interface Props {
     children: ReactNode;
 }
 
-/** Phones get a native <details> menu, so it works before (and without) any JavaScript. */
 export default function Header({ lang, path, items, children }: Props) {
-    const t = ui[lang];
-    const links = items.map((item) => (
-        <a key={item.href} href={item.href} aria-current={item.current ? "page" : undefined}>
-            {item.label}
-        </a>
-    ));
     return (
         <header className="site-header">
             <div className="wrap topbar">
                 <a className="brand" href={localizePath("/", lang)}>
                     Sander Constantin
                 </a>
-                <nav className="nav-wide" aria-label={t.mainNav}>
-                    {links}
+                <nav className="nav-wide" aria-label={ui[lang].mainNav}>
+                    <NavLinks items={items} />
                 </nav>
                 <div className="langs-wide">
                     <LanguageLinks lang={lang} path={path} />
                 </div>
-                <details className="menu">
-                    <summary>
-                        {t.menu}
-                        <span className="menu-icon" aria-hidden="true" />
-                    </summary>
-                    <nav className="menu-panel" aria-label={t.mainNav}>
-                        {links}
-                        <LanguageLinks lang={lang} path={path} />
-                    </nav>
-                </details>
+                <Menu lang={lang} path={path} items={items} />
             </div>
             {children}
         </header>

@@ -82,10 +82,34 @@ test('the switch shows technical explanations', async ({ page }) => {
 test('the phone menu opens, navigates and closes', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/nl/');
-  await page.locator('.menu summary').click();
-  await page.locator('.menu-panel').getByRole('link', { name: 'Projecten' }).click();
+  await page.locator('.site-header .menu summary').click();
+  await page.locator('.site-header .menu-panel').getByRole('link', { name: 'Projecten' }).click();
   await expect(page).toHaveURL(/#projects$/);
-  await expect(page.locator('.menu-panel')).toBeHidden();
+  await expect(page.locator('.site-header .menu-panel')).toBeHidden();
+});
+
+test('the navigation joins the switch while scrolling', async ({ page }) => {
+  for (const prefix of ['/nl/', '/fr/']) {
+    for (const width of [320, 390, 768, 1000, 1180, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(prefix);
+      const bar = page.locator('.explain-bar');
+      const navigation = width < 1000 ? bar.locator('.menu summary') : bar.locator('.nav-wide');
+      await expect(navigation).toBeHidden();
+      const height = (await bar.boundingBox())!.height;
+      await page.evaluate(() => window.scrollTo({ top: 2500, behavior: 'instant' }));
+      await expect(navigation).toBeVisible();
+      expect((await bar.boundingBox())!.height, `${prefix} ${width}`).toBe(height);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+      ).toBe(0);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.explain-bar .menu summary').click();
+  await page.locator('.explain-bar .menu-panel a[href="#about"]').click();
+  await expect(page).toHaveURL(/#about$/);
+  await expect(page.locator('.explain-bar .menu-panel')).toBeHidden();
 });
 
 test('all images are loaded without scrolling', async ({ page }) => {

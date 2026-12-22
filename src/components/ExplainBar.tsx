@@ -1,6 +1,17 @@
 import type { HomeText } from "@/data/home";
+import type { Lang } from "@/i18n/routes";
+import { ui } from "@/i18n/ui";
+import Menu from "./Menu";
+import NavLinks, { type NavItem } from "./NavLinks";
 
-export default function ExplainSwitch({ text }: { text: HomeText["explain"] }) {
+interface Props {
+    lang: Lang;
+    text: HomeText["explain"];
+    items: NavItem[];
+}
+
+/** Stays on screen while scrolling. The navigation joins in once the header is out of view (.stuck, see site.js). */
+export default function ExplainBar({ lang, text, items }: Props) {
     return (
         <div className="explain-bar">
             <div className="wrap explain-inner">
@@ -15,6 +26,10 @@ export default function ExplainSwitch({ text }: { text: HomeText["explain"] }) {
                         {text.tech}
                     </button>
                 </div>
+                <nav className="nav-wide" aria-label={ui[lang].mainNav}>
+                    <NavLinks items={items} />
+                </nav>
+                <Menu lang={lang} path="/" items={items} compact />
             </div>
         </div>
     );

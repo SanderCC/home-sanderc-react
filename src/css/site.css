@@ -394,7 +394,7 @@ h2 {
 .explain-switch button {
     position: relative;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 4px;
     border: 0;
     background: none;
     color: #fff;
@@ -414,6 +414,39 @@ h2 {
 .tech .only-tech {
     display: grid;
     gap: 14px;
+}
+
+/* The navigation inside that bar, only once the header is out of view */
+.explain-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.explain-switch {
+    flex: 1;
+}
+.explain-bar:not(.stuck) .menu,
+.explain-bar:not(.stuck) .nav-wide {
+    display: none;
+}
+.explain-bar .menu > summary {
+    flex: none;
+    justify-content: center;
+    width: 52px;
+    min-height: 52px;
+    margin-left: 10px;
+    padding: 0;
+    background: #2b2e5c;
+    color: #fff;
+}
+.explain-bar .menu-panel {
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.explain-bar .menu-panel a,
+.explain-bar .nav-wide a {
+    color: #fff;
 }
 
 /* Lists with lines */
@@ -713,9 +746,11 @@ h2 {
         padding: 6px 20px;
         font-size: 17px;
     }
-    .explain-inner {
-        display: flex;
-        align-items: center;
+    .explain-switch {
+        flex: none;
+    }
+    .explain-bar .menu > summary {
+        margin-left: auto;
     }
     .explain-label {
         display: block;
@@ -761,7 +796,10 @@ h2 {
         align-items: center;
         flex-wrap: nowrap;
     }
-    .menu {
+    .site-header .menu {
+        display: none;
+    }
+    .explain-bar .nav-wide {
         display: none;
     }
     .langs-wide {
@@ -802,6 +840,13 @@ h2 {
     }
 }
 @media (min-width: 1000px) {
+    .explain-bar .menu {
+        display: none;
+    }
+    .explain-bar.stuck .nav-wide {
+        display: flex;
+        margin: 0 -12px 0 auto;
+    }
     h1 {
         font-size: 76px;
         line-height: 0.98;
@@ -834,9 +879,18 @@ h2 {
         padding-bottom: 68px;
     }
 }
+@media (min-width: 1000px) and (max-width: 1179px) {
+    /* No room for the label next to the links */
+    .stuck .explain-label {
+        display: none;
+    }
+}
 @media (hover: hover) {
     a:hover {
         color: var(--ink);
+    }
+    .explain-bar a:hover {
+        color: #fff;
     }
     .btn-primary:hover {
         color: #fff;
@@ -886,6 +940,10 @@ h2 {
         }
     }
 
+    .stuck .nav-wide,
+    .stuck .menu > summary {
+        animation: drop 0.25s var(--out);
+    }
     .menu[open] .menu-panel {
         animation: drop 0.25s var(--out);
     }
