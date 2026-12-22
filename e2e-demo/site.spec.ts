@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ video: 'off', screenshot: 'off' });
 
-const PAGES = ['', 'experience/', 'education/', 'skills/', 'portfolio/', 'about/'];
+const PAGES = ['', 'experience/', 'education/', 'skills/', 'portfolio/', 'about/', 'privacy/'];
 const PREFIXES = { en: '/', nl: '/nl/', fr: '/fr/' } as const;
 
 for (const width of [320, 390, 768, 900, 1280]) {
@@ -52,7 +52,7 @@ test('every page has its own SEO data', async ({ page }) => {
     }
   }
   expect(titles.size).toBeGreaterThanOrEqual(16); // "Portfolio" is the same word in all three languages
-  expect(descriptions.size).toBe(18);
+  expect(descriptions.size).toBe(21);
 });
 
 test('links to other websites open in a new tab, own pages do not', async ({ page }) => {
@@ -110,6 +110,18 @@ test('the navigation joins the switch while scrolling', async ({ page }) => {
   await page.locator('.explain-bar .menu-panel a[href="#about"]').click();
   await expect(page).toHaveURL(/#about$/);
   await expect(page.locator('.explain-bar .menu-panel')).toBeHidden();
+});
+
+test('the privacy page is linked in the footer and lines up with its title', async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/nl/');
+    await page.locator('footer').getByRole('link', { name: 'Privacy' }).click();
+    await expect(page).toHaveURL(/\/nl\/privacy\/$/);
+    const title = (await page.locator('h1').boundingBox())!;
+    const text = (await page.locator('main h2').first().boundingBox())!;
+    expect(text.x).toBe(title.x);
+  }
 });
 
 test('an open phone menu hangs below its bar over the full width', async ({ page }) => {

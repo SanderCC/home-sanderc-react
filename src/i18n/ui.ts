@@ -1,6 +1,6 @@
 import type { Lang } from "./routes";
 
-type Page = "home" | "experience" | "education" | "skills" | "portfolio" | "about";
+type Page = "home" | "experience" | "education" | "skills" | "portfolio" | "about" | "privacy";
 
 export interface UiText {
     skipLink: string;
@@ -43,6 +43,7 @@ export const ui: Record<Lang, UiText> = {
             skills: "Skills",
             portfolio: "Portfolio",
             about: "About me",
+            privacy: "Privacy",
         },
         pages: {
             experience: {
@@ -56,6 +57,7 @@ export const ui: Record<Lang, UiText> = {
             },
             portfolio: { title: "Portfolio", intro: "All the projects I built that are online today." },
             about: { title: "About me", intro: "Who I am, beyond the list on my CV." },
+            privacy: { title: "Privacy", intro: "What this site keeps about your visit, in plain language." },
         },
         alsoDone: "Also done",
         languages: "Languages",
@@ -89,6 +91,7 @@ export const ui: Record<Lang, UiText> = {
             skills: "Vaardigheden",
             portfolio: "Portfolio",
             about: "Over mij",
+            privacy: "Privacy",
         },
         pages: {
             experience: {
@@ -102,6 +105,7 @@ export const ui: Record<Lang, UiText> = {
             },
             portfolio: { title: "Portfolio", intro: "Alle projecten die ik gebouwd heb en die vandaag online staan." },
             about: { title: "Over mij", intro: "Wie ik ben, naast de opsomming van mijn cv." },
+            privacy: { title: "Privacy", intro: "Wat deze site over je bezoek bijhoudt, in gewone taal." },
         },
         alsoDone: "Ook nog gedaan",
         languages: "Talen",
@@ -135,6 +139,7 @@ export const ui: Record<Lang, UiText> = {
             skills: "Compétences",
             portfolio: "Portfolio",
             about: "À propos",
+            privacy: "Confidentialité",
         },
         pages: {
             experience: {
@@ -151,6 +156,7 @@ export const ui: Record<Lang, UiText> = {
                 intro: "Tous les projets que j’ai développés et qui sont en ligne aujourd’hui.",
             },
             about: { title: "À propos de moi", intro: "Qui je suis, au-delà de la liste de mon CV." },
+            privacy: { title: "Confidentialité", intro: "Ce que ce site retient de votre visite, en langage simple." },
         },
         alsoDone: "Également",
         languages: "Langues",

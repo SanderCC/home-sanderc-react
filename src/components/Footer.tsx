@@ -3,7 +3,7 @@ import { GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 import ExternalLink from "@/components/ExternalLink";
 import { localizePath, type Lang } from "@/i18n/routes";
 import { ui } from "@/i18n/ui";
-import { pageNav } from "@/lib/nav";
+import { pageNav, pathOf } from "@/lib/nav";
 
 export default function Footer({ lang }: { lang: Lang }) {
     const t = ui[lang];
@@ -25,6 +25,7 @@ export default function Footer({ lang }: { lang: Lang }) {
                         © {new Date().getFullYear()} Sander Constantin, {t.country}
                     </span>
                     <span className="footer-social">
+                        <a href={localizePath(pathOf("privacy"), lang)}>{t.nav.privacy}</a>
                         <ExternalLink lang={lang} href={GITHUB_URL}>
                             GitHub
                         </ExternalLink>

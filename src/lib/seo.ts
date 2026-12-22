@@ -6,7 +6,7 @@ import { localizePath, DEFAULT_LANG, LANGS, type Lang } from "@/i18n/routes";
 export const SITE_URL = "https://sanderc.net";
 const SITE_NAME = "Sander Constantin";
 
-export const PAGES = ["experience", "education", "skills", "portfolio", "about"] as const;
+export const PAGES = ["experience", "education", "skills", "portfolio", "about", "privacy"] as const;
 export type PageSlug = (typeof PAGES)[number];
 export type PageKey = PageSlug | "home";
 
@@ -39,6 +39,10 @@ const COPY: Record<Lang, Record<PageKey, [string, string]>> = {
             "About | Sander Constantin",
             "Who Sander Constantin is: a software engineer in Belgium who works with .NET and React, and uses AI to build larger applications in less time.",
         ],
+        privacy: [
+            "Privacy | Sander Constantin",
+            "What sanderc.net measures about your visit, what is not kept, where the data is stored and for how long. No cookies and no advertising.",
+        ],
     },
     nl: {
         home: [
@@ -65,6 +69,10 @@ const COPY: Record<Lang, Record<PageKey, [string, string]>> = {
             "Over mij | Sander Constantin",
             "Wie is Sander Constantin? Een software engineer in België die met .NET en React werkt en met AI grotere applicaties bouwt in minder tijd.",
         ],
+        privacy: [
+            "Privacy | Sander Constantin",
+            "Wat sanderc.net over je bezoek meet, wat niet bewaard wordt, waar de gegevens staan en hoelang. Zonder cookies en zonder reclame.",
+        ],
     },
     fr: {
         home: [
@@ -90,6 +98,10 @@ const COPY: Record<Lang, Record<PageKey, [string, string]>> = {
         about: [
             "À propos | Sander Constantin",
             "Qui est Sander Constantin ? Un ingénieur logiciel en Belgique qui travaille avec .NET et React et utilise l'IA pour développer plus vite.",
+        ],
+        privacy: [
+            "Confidentialité | Sander Constantin",
+            "Ce que sanderc.net mesure lors de votre visite, ce qui n'est pas conservé, où sont les données et pour combien de temps. Sans cookies ni publicité.",
         ],
     },
 };

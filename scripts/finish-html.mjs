@@ -15,7 +15,7 @@ for (const file of await readdir("src", { recursive: true })) {
 
 const files = await readdir("out", { recursive: true });
 const pages = files.filter((f) => f.endsWith(".html"));
-if (pages.length < 18) throw new Error(`Expected at least 18 pages, found ${pages.length}`);
+if (pages.length < 21) throw new Error(`Expected at least 21 pages, found ${pages.length}`);
 
 for (const file of pages) {
     const path = join("out", file);

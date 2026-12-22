@@ -7,6 +7,7 @@ import Education from "./Education";
 import Experience from "./Experience";
 import Home from "./Home";
 import Portfolio from "./Portfolio";
+import Privacy from "./Privacy";
 import Skills from "./Skills";
 
 const VIEWS: Record<PageKey, ComponentType<{ lang: Lang }>> = {
@@ -15,6 +16,7 @@ const VIEWS: Record<PageKey, ComponentType<{ lang: Lang }>> = {
     education: Education,
     experience: Experience,
     portfolio: Portfolio,
+    privacy: Privacy,
     skills: Skills,
 };
 
