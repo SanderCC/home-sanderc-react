@@ -3,11 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/geist": "^5.3.0",
     "next": "^14.2.5",
     "react": "^18.3.1",
-    "react-aria-components": "^1.19.0",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
@@ -20,7 +17,7 @@
   "scripts": {
     "dev": "next dev",
     "start": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/finish-html.mjs",
     "preview": "npx serve@latest out"
   },
   "engines": {

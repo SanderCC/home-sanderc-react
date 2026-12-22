@@ -1,6 +1,6 @@
 {
   "short_name": "Sander Constantin",
-  "name": "Sander Constantin — Software Engineer",
+  "name": "Sander Constantin, software engineer",
   "icons": [
     {
       "src": "/icon.png",
@@ -10,6 +10,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#12131f",
-  "background_color": "#f6f5fb"
+  "theme_color": "#d8e7f8",
+  "background_color": "#d8e7f8"
 }

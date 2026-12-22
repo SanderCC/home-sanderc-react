@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
-import Education from "@/views/Education";
+import PageView from "@/views";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Education",
-    description: "Where Sander Constantin studied, and the languages he speaks along the way.",
-};
+export const metadata = pageMetadata("education", "en");
 
 export default function Page() {
-    return <Education />;
+    return <PageView page="education" lang="en" />;
 }

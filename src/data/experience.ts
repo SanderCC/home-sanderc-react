@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n";
+import type { Lang } from "@/i18n/routes";
 
 export interface ExperienceItem {
     company: string;
@@ -21,6 +21,9 @@ export const experience: Record<Lang, ExperienceItem[]> = {
             bullets: [
                 "Building and maintaining software with ASP.NET, WinForms and Vue.js.",
                 "Working across several projects, including a CRM, facility software, a data warehouse and public procurement software.",
+                "Built, improved and maintained many different modules.",
+                "Analysed and solved architectural problems.",
+                "Gave input in analyses and helped build the solutions.",
             ],
         },
         {
@@ -71,6 +74,9 @@ export const experience: Record<Lang, ExperienceItem[]> = {
             bullets: [
                 "Bouwen en onderhouden van software met ASP.NET, WinForms en Vue.js.",
                 "Werkzaam binnen verschillende projecten, waaronder een CRM, facility software, een datawarehouse en software voor overheidsopdrachten.",
+                "Veel verschillende modules gebouwd, verbeterd en onderhouden.",
+                "Architecturale problemen geanalyseerd en opgelost.",
+                "Input gegeven in analyses en meegewerkt aan de oplossingen.",
             ],
         },
         {
@@ -121,6 +127,9 @@ export const experience: Record<Lang, ExperienceItem[]> = {
             bullets: [
                 "Développement et maintenance de logiciels avec ASP.NET, WinForms et Vue.js.",
                 "Travail sur plusieurs projets, dont un CRM, un logiciel de facility management, un data warehouse et un logiciel de marchés publics.",
+                "Développement, amélioration et maintenance de nombreux modules.",
+                "Analyse et résolution de problèmes d'architecture.",
+                "Contribution aux analyses et à la réalisation des solutions.",
             ],
         },
         {

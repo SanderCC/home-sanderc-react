@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import Home from "@/views/Home";
+import PageView from "@/views";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Sander Constantin — Software Engineer",
-};
+export const metadata = pageMetadata("home", "en");
 
 export default function Page() {
-    return <Home />;
+    return <PageView page="home" lang="en" />;
 }

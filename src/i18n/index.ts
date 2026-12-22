@@ -1,4 +1,3 @@
-export { LanguageProvider, useLanguage, LANGS } from "./LanguageContext";
-export type { Lang } from "./LanguageContext";
-export { useTranslation } from "./translations";
-export type { TranslationKey } from "./translations";
+export * from "./routes";
+export { ui } from "./ui";
+export type { UiText } from "./ui";

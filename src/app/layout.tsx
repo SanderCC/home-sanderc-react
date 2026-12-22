@@ -1,76 +1,44 @@
-import React from "react";
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
-import "@/css/theme.css";
-import { ThemeProvider } from "@/theme/ThemeContext";
-import { LanguageProvider } from "@/i18n";
-import Layout from "@/components/Layout";
-import Traces from "@/components/Traces";
+import localFont from "next/font/local";
+import "@/css/site.css";
+
+// Subset of the variable fonts: only the width and weights this site uses (17 + 24 KB instead of 108).
+const heading = localFont({ src: "../fonts/bricolage-condensed.woff2", weight: "600 700", variable: "--font-heading", display: "swap", fallback: ["Arial Narrow", "Arial", "sans-serif"] });
+const body = localFont({ src: "../fonts/geist.woff2", weight: "400 700", variable: "--font-body", display: "swap", fallback: ["system-ui", "Arial", "sans-serif"] });
 
 export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    viewportFit: "cover",
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f5f4fb" },
-        { media: "(prefers-color-scheme: dark)", color: "#08080f" },
-    ],
+    themeColor: "#d8e7f8",
 };
-
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();`;
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://sanderc.net"),
-    title: {
-        default: "Sander Constantin — Software Engineer",
-        template: "%s — Sander Constantin",
-    },
-    description:
-        "Sander Constantin — Software Engineer in Belgium. Experience, education, skills and a portfolio of personal projects.",
-    icons: {
-        icon: "/icon.png",
-    },
+    title: "Sander Constantin",
+    icons: { icon: "/favicon.png", apple: "/icon.png" },
     manifest: "/manifest.json",
-    openGraph: {
-        type: "website",
-        siteName: "Sander Constantin",
-        title: "Sander Constantin — Software Engineer",
-        description:
-            "Sander Constantin — Software Engineer in Belgium. Experience, education, skills and a portfolio of personal projects.",
-        images: ["/og.jpg"],
-    },
-    twitter: {
-        card: "summary",
-        title: "Sander Constantin — Software Engineer",
-        description: "Software Engineer in Belgium. Experience, education, skills and a portfolio of personal projects.",
-        images: ["/og.jpg"],
-    },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** Runs before first paint: sends visitors on an English URL to the language they picked, or their browser's. */
+const LANGUAGE_REDIRECT = `(function(){var p=location.pathname;if(/^\\/(nl|fr)(\\/|$)/.test(p)||!/^\\/((experience|education|skills|portfolio|about)\\/?)?$/.test(p))return;var l;try{l=localStorage.getItem("lang")}catch(e){}l=l||(navigator.language||"").slice(0,2);if(l==="nl"||l==="fr")location.replace("/"+l+p+location.search+location.hash)})()`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
             <head>
-                <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+                <script data-keep="" dangerouslySetInnerHTML={{ __html: LANGUAGE_REDIRECT }} />
             </head>
             <body>
-                <ThemeProvider>
-                    <LanguageProvider>
-                        <Layout>{children}</Layout>
-                    </LanguageProvider>
-                </ThemeProvider>
-                <Traces />
-                <Script
-                    async
-                    src="https://www.googletagmanager.com/gtag/js?id=G-GME7FWE6QL"
-                    strategy="afterInteractive"
+                {children}
+                <script
+                    data-keep=""
+                    defer
+                    src="/site.js"
+                    data-ga="G-GME7FWE6QL"
+                    data-traces-endpoint={process.env.NEXT_PUBLIC_TRACES_ENDPOINT}
+                    data-traces-key={process.env.NEXT_PUBLIC_TRACES_KEY}
                 />
-                <Script id="ga-init" strategy="afterInteractive">
-                    {`window.dataLayer = window.dataLayer || [];
-                    function gtag(){dataLayer.push(arguments);}
-                    gtag('js', new Date());
-                    gtag('config', 'G-GME7FWE6QL');`}
-                </Script>
             </body>
         </html>
     );

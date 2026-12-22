@@ -1,0 +1,115 @@
+import { test, expect } from '@playwright/test';
+
+test.use({ video: 'off', screenshot: 'off' });
+
+const PAGES = ['', 'experience/', 'education/', 'skills/', 'portfolio/', 'about/'];
+const PREFIXES = { en: '/', nl: '/nl/', fr: '/fr/' } as const;
+
+for (const width of [320, 390, 768, 900, 1280]) {
+  test(`no sideways scroll and large touch targets at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    for (const prefix of ['/nl/', '/fr/']) {
+      for (const path of PAGES) {
+        await page.goto(prefix + path);
+        const result = await page.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          small: [...document.querySelectorAll<HTMLElement>('a, button, summary')]
+            .filter((el) => el.offsetParent && el.getBoundingClientRect().height < 44)
+            .map((el) => el.textContent),
+        }));
+        expect(result, prefix + path).toEqual({ overflow: 0, small: [] });
+      }
+    }
+  });
+}
+
+test('every page has its own SEO data', async ({ page }) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const [lang, prefix] of Object.entries(PREFIXES)) {
+    for (const path of PAGES) {
+      await page.goto(prefix + path);
+      const seo = await page.evaluate(() => ({
+        lang: document.documentElement.lang,
+        h1: document.querySelectorAll('h1').length,
+        canonical: document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href,
+        alternates: document.querySelectorAll('link[rel=alternate][hreflang]').length,
+        description: document.querySelector<HTMLMetaElement>('meta[name=description]')!.content,
+        noAlt: [...document.images].filter((i) => !i.alt).length,
+        jsonLd: JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'].length,
+      }));
+      expect(seo).toMatchObject({ lang, h1: 1, canonical: `https://sanderc.net${prefix}${path}`, alternates: 4, noAlt: 0 });
+      expect(seo.jsonLd).toBeGreaterThanOrEqual(3);
+      expect(seo.description.length).toBeLessThanOrEqual(160);
+      titles.add(await page.title());
+      descriptions.add(seo.description);
+    }
+  }
+  expect(titles.size).toBeGreaterThanOrEqual(16); // "Portfolio" is the same word in all three languages
+  expect(descriptions.size).toBe(18);
+});
+
+test('the switch shows technical explanations', async ({ page }) => {
+  await page.goto('/nl/');
+  const plain = page.getByText('Ik verbind ze, zodat je niets meer dubbel');
+  const tech = page.getByText('message queues met RabbitMQ');
+  await expect(plain).toBeVisible();
+  await expect(tech).toBeHidden();
+  await page.getByRole('button', { name: 'technische taal' }).click();
+  await expect(tech).toBeVisible();
+  await expect(plain).toBeHidden();
+  await expect(page.getByRole('button', { name: 'technische taal' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the phone menu opens, navigates and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/nl/');
+  await page.locator('.menu summary').click();
+  await page.locator('.menu-panel').getByRole('link', { name: 'Projecten' }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator('.menu-panel')).toBeHidden();
+});
+
+test('all images are loaded without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/nl/');
+  await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+});
+
+test('switching keeps the text you are reading in place', async ({ page }) => {
+  await page.goto('/nl/');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  const heading = page.getByRole('heading', { name: 'HaspelPlanner' });
+  await heading.evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().top - 200, behavior: 'instant' }));
+  // A plain mouse click: locator.click() scrolls sticky elements back to their original place.
+  const button = (await page.getByRole('button', { name: 'technische taal' }).boundingBox())!;
+  await page.mouse.click(button.x + 20, button.y + 20);
+  await expect(page.locator('html')).toHaveClass(/tech/);
+  await page.waitForTimeout(400);
+  expect(Math.abs((await heading.evaluate((el) => el.getBoundingClientRect().top)) - 200)).toBeLessThan(60);
+});
+
+test('nothing moves until the page is loaded and calm', async ({ page }) => {
+  await page.goto('/nl/', { waitUntil: 'commit' });
+  await page.waitForSelector('.hero-photo');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-photo')!).animationName)).toBe('none');
+  await expect(page.locator('html')).toHaveClass(/calm/);
+  expect(await page.evaluate(() => [...document.images].every((i) => i.complete))).toBe(true);
+});
+
+test.describe('language', () => {
+  test.use({ locale: 'nl-BE' });
+  test('a Dutch browser gets Dutch, and a picked language is remembered', async ({ page }) => {
+    await page.goto('/about/');
+    await expect(page).toHaveURL(/\/nl\/about\/$/);
+    await page.locator('.langs-wide').getByRole('link', { name: 'EN, English' }).click();
+    await expect(page).toHaveURL(/:\d+\/about\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+});
+
+test('the portfolio lists all projects', async ({ page }) => {
+  await page.goto('/portfolio/');
+  await expect(page.locator('article')).toHaveCount(8);
+  await expect(page.locator('a[href="https://dinnerpicker.eu"]')).toBeVisible();
+});

@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
-import Portfolio from "@/views/Portfolio";
+import PageView from "@/views";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Portfolio",
-    description: "A few personal projects Sander Constantin has built and shipped for fun.",
-};
+export const metadata = pageMetadata("portfolio", "en");
 
 export default function Page() {
-    return <Portfolio />;
+    return <PageView page="portfolio" lang="en" />;
 }
