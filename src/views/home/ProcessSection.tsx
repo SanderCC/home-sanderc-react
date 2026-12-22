@@ -1,7 +1,9 @@
+import ContactButton from "@/components/ContactButton";
 import Explain from "@/components/Explain";
 import type { HomeText } from "@/data/home";
+import type { Lang } from "@/i18n/routes";
 
-export default function ProcessSection({ text }: { text: HomeText["process"] }) {
+export default function ProcessSection({ lang, text }: { lang: Lang; text: HomeText["process"] }) {
     return (
         <section id="process" className="section">
             <div className="wrap stack-lg">
@@ -17,6 +19,9 @@ export default function ProcessSection({ text }: { text: HomeText["process"] }) 
                         </li>
                     ))}
                 </ol>
+                <div>
+                    <ContactButton lang={lang} />
+                </div>
             </div>
         </section>
     );

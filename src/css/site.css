@@ -189,6 +189,31 @@ h2 {
     font-weight: 600;
 }
 
+/* Their underline is drawn separately, so it can move on hover */
+.link,
+.footer-nav a,
+.footer-social a,
+.nav-wide a {
+    position: relative;
+    text-decoration: none;
+}
+.link::after,
+.footer-nav a::after,
+.footer-social a::after,
+.nav-wide a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+}
+.nav-wide a:not([aria-current])::after {
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
 /* Header */
 .site-header {
     position: relative;
@@ -275,7 +300,7 @@ h2 {
     font-weight: 500;
     text-decoration: none;
 }
-.site-header nav a[aria-current],
+.menu-panel > a[aria-current],
 .langs a[aria-current] {
     font-weight: 700;
     text-decoration: underline;
@@ -820,6 +845,11 @@ h2 {
         transform: translateY(-2px);
     }
 }
+@media (hover: hover) {
+    .nav-wide a:not([aria-current]):hover::after {
+        transform: scaleX(1);
+    }
+}
 
 /* ---------- Motion ----------
    Only transform and opacity, so the graphics chip does the work. Nothing loops. Text is never hidden
@@ -843,18 +873,25 @@ h2 {
         animation: from-right 0.32s var(--out);
     }
 
+    .nav-wide a::after {
+        transition: transform 0.28s var(--out);
+    }
+
+    /* The underline wipes away to the right and draws itself again from the left */
+    @media (hover: hover) {
+        .link:hover::after,
+        .footer-nav a:hover::after,
+        .footer-social a:hover::after {
+            animation: redraw 0.55s var(--out);
+        }
+    }
+
     .menu[open] .menu-panel {
         animation: drop 0.25s var(--out);
     }
 
-    /* Scroll-driven, without JavaScript: titles glide in, screenshots settle, step numbers pop up */
+    /* Scroll-driven, without JavaScript: screenshots settle, step numbers pop up */
     @supports (animation-timeline: view()) {
-        main h2:not(.h-item):not(.h-project),
-        .site-footer h2 {
-            animation: glide ease-out both;
-            animation-timeline: view();
-            animation-range: cover 0% cover 28%;
-        }
         .shot img {
             animation: settle linear both;
             animation-timeline: view();
@@ -866,11 +903,6 @@ h2 {
             animation-timeline: view();
             animation-range: entry 0% entry 220%;
         }
-    }
-}
-@keyframes glide {
-    from {
-        transform: translateX(-28px);
     }
 }
 @keyframes peek {
@@ -904,5 +936,23 @@ h2 {
 @keyframes pop {
     from {
         transform: scale(0.4) rotate(-12deg);
+    }
+}
+@keyframes redraw {
+    0% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+    45% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+    46% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+    100% {
+        transform: scaleX(1);
+        transform-origin: left;
     }
 }

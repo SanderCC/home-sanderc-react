@@ -48,7 +48,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
                 <ProjectsSection lang={lang} text={t.projects} />
 
-                <ProcessSection text={t.process} />
+                <ProcessSection lang={lang} text={t.process} />
 
                 <SeoSection text={t.seo} />
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GITHUB_URL, LINKEDIN_URL } from "./links";
 import { pathOf } from "./nav";
 import { localizePath, DEFAULT_LANG, LANGS, type Lang } from "@/i18n/routes";
 
@@ -153,7 +154,7 @@ export function structuredData(page: PageKey, lang: Lang) {
                 "DevOps",
                 "SEO",
             ],
-            sameAs: ["https://github.com/SanderCC", "https://www.linkedin.com/in/sanderconstantin/"],
+            sameAs: [GITHUB_URL, LINKEDIN_URL],
         },
         {
             "@type": "WebSite",
