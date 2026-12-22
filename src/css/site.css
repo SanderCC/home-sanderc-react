@@ -668,6 +668,7 @@ h2 {
 .footer-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    justify-items: start;
     width: 100%;
     margin-top: 24px;
 }

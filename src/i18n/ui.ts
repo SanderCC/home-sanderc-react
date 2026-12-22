@@ -67,7 +67,7 @@ export const ui: Record<Lang, UiText> = {
         ],
         contact: {
             title: "Tell me what costs you time",
-            text: "A few sentences are enough. I’ll let you know if and how I can help.",
+            text: "A few sentences are enough, with no strings attached. I’ll let you know if and how I can help. If we go for it, you’ll soon see a first version.",
             button: "Message me on LinkedIn",
         },
     },
@@ -113,7 +113,7 @@ export const ui: Record<Lang, UiText> = {
         ],
         contact: {
             title: "Vertel me waar je tijd aan verliest",
-            text: "Een paar zinnen zijn genoeg. Ik laat je weten of en hoe ik kan helpen.",
+            text: "Een paar zinnen zijn genoeg, en het is helemaal vrijblijvend. Ik laat je weten of en hoe ik kan helpen. Gaan we ervoor, dan zie je snel een eerste versie.",
             button: "Stuur me een bericht op LinkedIn",
         },
     },
@@ -162,7 +162,7 @@ export const ui: Record<Lang, UiText> = {
         ],
         contact: {
             title: "Dites-moi ce qui vous fait perdre du temps",
-            text: "Quelques phrases suffisent. Je vous dirai si et comment je peux vous aider.",
+            text: "Quelques phrases suffisent, et c’est sans engagement. Je vous dirai si et comment je peux vous aider. Si on se lance, vous verrez vite une première version.",
             button: "Écrivez-moi sur LinkedIn",
         },
     },

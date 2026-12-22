@@ -47,7 +47,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     data-keep=""
                     defer
                     src="/site.js"
-                    data-ga="G-GME7FWE6QL"
                     data-traces-endpoint={process.env.NEXT_PUBLIC_TRACES_ENDPOINT}
                     data-traces-key={process.env.NEXT_PUBLIC_TRACES_KEY}
                 />

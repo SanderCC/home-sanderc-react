@@ -106,15 +106,9 @@
                 endpoint: config.tracesEndpoint,
                 key: config.tracesKey,
                 service: "sanderc.net website",
+                visitors: "cookieless", // stores nothing on the device, so no cookie banner is needed
             });
         }
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-            window.dataLayer.push(arguments);
-        };
-        window.gtag("js", new Date());
-        window.gtag("config", config.ga);
-        addScript("https://www.googletagmanager.com/gtag/js?id=" + config.ga, {});
     }
     function whenIdle() {
         if (window.requestIdleCallback) requestIdleCallback(afterLoad, { timeout: 2000 });
