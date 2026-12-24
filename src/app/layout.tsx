@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL("https://sanderc.net"),
     title: "Sander Constantin",
-    icons: { icon: "/favicon.png", apple: "/icon.png" },
+    icons: { icon: "/favicon.png?v=2", apple: "/icon.png?v=2" },
     manifest: "/manifest.json",
 };
 
