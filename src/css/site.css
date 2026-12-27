@@ -6,7 +6,7 @@
     --muted: #4d5070;
     --line: #d5d8e6;
     --tint: #f3f6fb;
-    --focus: #c46408; /* at least 3:1 on every background, including sky and the dark bar */
+    --focus: var(--ink);
     --out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -69,6 +69,12 @@ button:focus-visible,
 summary:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
+}
+/* The dark bands need a light outline */
+.explain-bar,
+.menu-panel,
+.dark {
+    --focus: #fff;
 }
 
 h1,
@@ -187,6 +193,7 @@ h2 {
     align-items: center;
     min-height: 44px;
     font-weight: 600;
+    --focus: var(--violet);
 }
 
 /* Their underline is drawn separately, so it can move on hover */
