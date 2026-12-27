@@ -6,7 +6,7 @@
     --muted: #4d5070;
     --line: #d5d8e6;
     --tint: #f3f6fb;
-    --focus: #e07a12;
+    --focus: #c46408; /* at least 3:1 on every background, including sky and the dark bar */
     --out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
