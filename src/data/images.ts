@@ -3,7 +3,7 @@ export const IMAGE_WIDTHS = {
     haspelplanner: [400, 800, 1200],
     "dinner-picker": [400, 800, 1200],
     "wm-tent-service": [400, 800, 1200],
-    kbfkb: [400, 800],
+    kbfkb: [400, 800, 1200],
     citradio: [400, 800, 1200],
     traces: [400, 800, 1200],
     belmaison: [400, 800],

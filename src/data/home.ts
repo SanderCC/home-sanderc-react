@@ -117,21 +117,21 @@ export const home: Record<Lang, HomeText> = {
                     tags: ["Maaltijdplanning", "Boodschappenlijst", "Recepten importeren", "Huishoudens"],
                 },
                 {
-                    title: "W&M Tent Service",
-                    url: URLS.tent,
-                    image: "wm-tent-service",
-                    plain: "Een verwarming die stilvalt tijdens een feest, dat wil niemand. Dit dashboard toont van elk toestel of het werkt en hoelang de brandstof nog meegaat.",
-                    tech: "IoT-monitoring van verwarmingstoestellen: live status, voorspelling van de resterende looptijd en directe meldingen.",
-                    tags: ["IoT", "Monitoring", "Voorspelling", "PWA"],
-                },
-            ],
-            more: [
-                {
                     title: "KBFKB",
                     url: URLS.kbfkb,
                     image: "kbfkb",
                     plain: "De officiële website van de biljartfederatie Klein-Brabant. Spelers vinden er hun kalender, uitslagen en rangschikking.",
                     tech: "Federatiewebsite met clubs, kalender, uitslagen en rangschikking per seizoen, in meerdere talen.",
+                    tags: ["Biljart", "Uitslagen", "Rangschikking", "Meertalig"],
+                },
+            ],
+            more: [
+                {
+                    title: "W&M Tent Service",
+                    url: URLS.tent,
+                    image: "wm-tent-service",
+                    plain: "Een verwarming die stilvalt tijdens een feest, dat wil niemand. Dit dashboard toont van elk toestel of het werkt en hoelang de brandstof nog meegaat.",
+                    tech: "IoT-monitoring van verwarmingstoestellen: live status, voorspelling van de resterende looptijd en directe meldingen.",
                 },
                 {
                     title: "CITRadio",
@@ -332,21 +332,21 @@ export const home: Record<Lang, HomeText> = {
                     tags: ["Meal planning", "Shopping list", "Recipe import", "Households"],
                 },
                 {
-                    title: "W&M Tent Service",
-                    url: URLS.tent,
-                    image: "wm-tent-service",
-                    plain: "Nobody wants the heating to stop in the middle of a party. This dashboard shows for each device whether it’s running and how long the fuel will last.",
-                    tech: "IoT monitoring of heating devices: live status, forecast of the remaining runtime and instant alerts.",
-                    tags: ["IoT", "Monitoring", "Forecasting", "PWA"],
-                },
-            ],
-            more: [
-                {
                     title: "KBFKB",
                     url: URLS.kbfkb,
                     image: "kbfkb",
                     plain: "The official website of the Klein-Brabant billiards federation. Players find their calendar, results and rankings here.",
                     tech: "Federation website with clubs, calendar, results and rankings per season, in several languages.",
+                    tags: ["Billiards", "Results", "Rankings", "Multilingual"],
+                },
+            ],
+            more: [
+                {
+                    title: "W&M Tent Service",
+                    url: URLS.tent,
+                    image: "wm-tent-service",
+                    plain: "Nobody wants the heating to stop in the middle of a party. This dashboard shows for each device whether it’s running and how long the fuel will last.",
+                    tech: "IoT monitoring of heating devices: live status, forecast of the remaining runtime and instant alerts.",
                 },
                 {
                     title: "CITRadio",
@@ -547,21 +547,21 @@ export const home: Record<Lang, HomeText> = {
                     tags: ["Planning des repas", "Liste de courses", "Import de recettes", "Foyers"],
                 },
                 {
-                    title: "W&M Tent Service",
-                    url: URLS.tent,
-                    image: "wm-tent-service",
-                    plain: "Personne ne veut d’un chauffage qui s’arrête en pleine fête. Ce tableau de bord montre si chaque appareil fonctionne et combien de temps il reste de carburant.",
-                    tech: "Suivi IoT d’appareils de chauffage : état en direct, prévision de l’autonomie restante et alertes immédiates.",
-                    tags: ["IoT", "Suivi", "Prévisions", "PWA"],
-                },
-            ],
-            more: [
-                {
                     title: "KBFKB",
                     url: URLS.kbfkb,
                     image: "kbfkb",
                     plain: "Le site officiel de la fédération de billard Klein-Brabant. Les joueurs y trouvent leur calendrier, leurs résultats et leur classement.",
                     tech: "Site de fédération avec clubs, calendrier, résultats et classement par saison, en plusieurs langues.",
+                    tags: ["Billard", "Résultats", "Classement", "Multilingue"],
+                },
+            ],
+            more: [
+                {
+                    title: "W&M Tent Service",
+                    url: URLS.tent,
+                    image: "wm-tent-service",
+                    plain: "Personne ne veut d’un chauffage qui s’arrête en pleine fête. Ce tableau de bord montre si chaque appareil fonctionne et combien de temps il reste de carburant.",
+                    tech: "Suivi IoT d’appareils de chauffage : état en direct, prévision de l’autonomie restante et alertes immédiates.",
                 },
                 {
                     title: "CITRadio",
