@@ -101,6 +101,14 @@ export const home: Record<Lang, HomeText> = {
             intro: "Klik gerust door.",
             featured: [
                 {
+                    title: "KBFKB",
+                    url: URLS.kbfkb,
+                    image: "kbfkb",
+                    plain: "De officiële website van de biljartfederatie Klein-Brabant. Spelers vinden er hun kalender, uitslagen en rangschikking.",
+                    tech: "Federatiewebsite met clubs, kalender, uitslagen en rangschikking per seizoen, in meerdere talen.",
+                    tags: ["Biljart", "Uitslagen", "Rangschikking", "Meertalig"],
+                },
+                {
                     title: "HaspelPlanner",
                     url: URLS.haspel,
                     image: "haspelplanner",
@@ -115,14 +123,6 @@ export const home: Record<Lang, HomeText> = {
                     plain: "Elke dag dezelfde vraag: wat eten we vandaag? Iedereen in huis swipet op de eigen telefoon door maaltijden. Dinner Picker plant de week en schrijft de boodschappenlijst.",
                     tech: "Webapp waarin een huishouden via een code dezelfde week deelt. Swipes en superlikes bepalen de planning, recepten importeer je via een link en ingrediënten worden opgeteld tot één boodschappenlijst.",
                     tags: ["Maaltijdplanning", "Boodschappenlijst", "Recepten importeren", "Huishoudens"],
-                },
-                {
-                    title: "KBFKB",
-                    url: URLS.kbfkb,
-                    image: "kbfkb",
-                    plain: "De officiële website van de biljartfederatie Klein-Brabant. Spelers vinden er hun kalender, uitslagen en rangschikking.",
-                    tech: "Federatiewebsite met clubs, kalender, uitslagen en rangschikking per seizoen, in meerdere talen.",
-                    tags: ["Biljart", "Uitslagen", "Rangschikking", "Meertalig"],
                 },
             ],
             more: [
@@ -316,6 +316,14 @@ export const home: Record<Lang, HomeText> = {
             intro: "Feel free to click through.",
             featured: [
                 {
+                    title: "KBFKB",
+                    url: URLS.kbfkb,
+                    image: "kbfkb",
+                    plain: "The official website of the Klein-Brabant billiards federation. Players find their calendar, results and rankings here.",
+                    tech: "Federation website with clubs, calendar, results and rankings per season, in several languages.",
+                    tags: ["Billiards", "Results", "Rankings", "Multilingual"],
+                },
+                {
                     title: "HaspelPlanner",
                     url: URLS.haspel,
                     image: "haspelplanner",
@@ -330,14 +338,6 @@ export const home: Record<Lang, HomeText> = {
                     plain: "The same question every day: what’s for dinner? Everyone at home swipes through meals on their own phone. Dinner Picker plans the week and writes the shopping list.",
                     tech: "Web app where a household shares one week through a code. Swipes and superlikes drive the planning, recipes are imported from a link, and ingredients are added up into one shopping list.",
                     tags: ["Meal planning", "Shopping list", "Recipe import", "Households"],
-                },
-                {
-                    title: "KBFKB",
-                    url: URLS.kbfkb,
-                    image: "kbfkb",
-                    plain: "The official website of the Klein-Brabant billiards federation. Players find their calendar, results and rankings here.",
-                    tech: "Federation website with clubs, calendar, results and rankings per season, in several languages.",
-                    tags: ["Billiards", "Results", "Rankings", "Multilingual"],
                 },
             ],
             more: [
@@ -531,6 +531,14 @@ export const home: Record<Lang, HomeText> = {
             intro: "N’hésitez pas à les visiter.",
             featured: [
                 {
+                    title: "KBFKB",
+                    url: URLS.kbfkb,
+                    image: "kbfkb",
+                    plain: "Le site officiel de la fédération de billard Klein-Brabant. Les joueurs y trouvent leur calendrier, leurs résultats et leur classement.",
+                    tech: "Site de fédération avec clubs, calendrier, résultats et classement par saison, en plusieurs langues.",
+                    tags: ["Billard", "Résultats", "Classement", "Multilingue"],
+                },
+                {
                     title: "HaspelPlanner",
                     url: URLS.haspel,
                     image: "haspelplanner",
@@ -545,14 +553,6 @@ export const home: Record<Lang, HomeText> = {
                     plain: "Chaque jour la même question : on mange quoi ? Toute la maison fait défiler les repas sur son téléphone. Dinner Picker planifie la semaine et rédige la liste de courses.",
                     tech: "Application web où un foyer partage la même semaine grâce à un code. Les swipes et superlikes déterminent le planning, les recettes s’importent par lien et les ingrédients sont additionnés dans une seule liste.",
                     tags: ["Planning des repas", "Liste de courses", "Import de recettes", "Foyers"],
-                },
-                {
-                    title: "KBFKB",
-                    url: URLS.kbfkb,
-                    image: "kbfkb",
-                    plain: "Le site officiel de la fédération de billard Klein-Brabant. Les joueurs y trouvent leur calendrier, leurs résultats et leur classement.",
-                    tech: "Site de fédération avec clubs, calendrier, résultats et classement par saison, en plusieurs langues.",
-                    tags: ["Billard", "Résultats", "Classement", "Multilingue"],
                 },
             ],
             more: [
